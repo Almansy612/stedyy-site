@@ -16,12 +16,28 @@
   const easeOutBack = (t) => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2);
 
   // ---------- phones: one template per screen (Home, the live log), cloned ----------
+  // Home's wave lines below the hero, in app points: the app's own formula (FieldOfPills, the same as the
+  // Passport's card art), sine lines 16 pt apart with two waves added, over the 393 × 467 pt below the hero
+  function guilloche(width, height) {
+    let d = '';
+    for (let i = 0; 12 + i * 16 < height + 24; i++) {
+      for (let x = 0; x <= width; x += 6) {
+        const y = 12 + i * 16 + Math.sin(x / 34 + i * 0.55) * 14 + Math.sin(x / 13 + i) * 3;
+        d += `${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`;
+      }
+    }
+    return d;
+  }
+  const homeWaves = guilloche(393, 467);
+
   document.querySelectorAll('[data-phone]').forEach((host) => {
     const kind = host.dataset.phone; // hero, home or log
     const tpl = document.getElementById(kind === 'log' ? 'phone-log' : 'phone-home');
     const phone = tpl.content.firstElementChild.cloneNode(true);
     // the hero's plate is its own element that rises out of the phone (except with Reduce Motion)
     if (kind === 'hero' && !reduceMotion) phone.querySelector('.plate-slot img').remove();
+    const waves = phone.querySelector('.waves path');
+    if (waves) waves.setAttribute('d', homeWaves);
     host.replaceWith(phone);
   });
 

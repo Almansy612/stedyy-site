@@ -66,7 +66,9 @@
   // the line's dim half lights up word by word as you scroll
   const dimWords = [];
   copy.querySelectorAll('.dim').forEach((dim) => {
-    const words = dim.textContent.trim().split(/\s+/);
+    // split at ordinary spaces only: \s would also split at a no-break space, which keeps short words
+    // like the French "à" with the next one
+    const words = dim.textContent.trim().split(/[ \t\r\n]+/);
     dim.textContent = '';
     words.forEach((word, i) => {
       const w = document.createElement('span');

@@ -466,9 +466,11 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--gold); }
   .pill { height: 56px; padding: 0 22px 0 16px; font-size: 18px; gap: 12px; }
   .pill svg { width: 22px; height: 22px; }
   .pill.p1 { top: 2%; left: 57.1%; right: auto; }
-  .pill.p2 { top: 19.75%; left: 1.75%; }
+  /* the left-hand pills hang from their right edge (where the English labels end), the right-hand ones from
+     their left edge, so a longer label, as on the French page, grows away from the plate instead of over it */
+  .pill.p2 { top: 19.75%; left: auto; right: 72.29%; }
   .pill.p3 { top: 55.25%; left: 63.9%; right: auto; }
-  .pill.p4 { top: 75%; left: 13%; }
+  .pill.p4 { top: 75%; left: auto; right: 58.44%; }
 }
 
 /* ---------- section scaffolding ---------- */

@@ -7,81 +7,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Politique de confidentialité de Stedy</title>
 <meta name="description" content="Comment l’app Stedy traite tes données : tes entraînements vivent sur ton iPhone, avec une sauvegarde facultative dans ton compte.">
+<meta name="theme-color" content="#060505">
 <link rel="alternate" hreflang="en" href="https://stedyy.com/privacy.html">
 <link rel="alternate" hreflang="fr" href="https://stedyy.com/privacy-fr.html">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20261029">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261029">
-<style>
-  :root {
-    --background: #FAF6F0;
-    --surface: #FFFDFA;
-    --text: #4A1524;
-    --text-secondary: #7A4A55;
-    --accent: #7B1E34;
-    --hero-end: #4A1022;
-    --on-hero: #FFFFFF;
-    --separator: #EADDD8;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --background: #121214;
-      --surface: #1C1C1F;
-      --text: #F3F0EB;
-      --text-secondary: #A19C98;
-      --accent: #F3F0EB;
-      --separator: #2C2B2F;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  header {
-    background: linear-gradient(180deg, #7B1E34, var(--hero-end));
-    color: var(--on-hero);
-    padding: 56px 16px 40px;
-  }
-  .wrap { max-width: 680px; margin: 0 auto; }
-  .brand { display: flex; align-items: flex-end; height: 28px; margin-bottom: 20px; color: var(--on-hero); }
-  .brand img { display: block; width: auto; height: 40px; filter: drop-shadow(0 0 1px rgba(243, 217, 181, .8)); }
-  h1 { font: 400 40px/1.15 Georgia, serif; margin: 0 0 8px; }
-  h1 em { font-style: italic; }
-  header p { margin: 0; opacity: .85; }
-  header .lang { margin-top: 12px; }
-  header .lang a { color: var(--on-hero); }
-  main { padding: 32px 16px 64px; }
-  .summary {
-    background: var(--surface);
-    border-radius: 20px;
-    padding: 20px 24px;
-    box-shadow: 0 8px 24px rgba(74, 21, 36, .08);
-    margin-bottom: 32px;
-  }
-  .summary h2 { margin-top: 0; }
-  .summary ul { margin-bottom: 0; }
-  h2 { font: 400 26px/1.25 Georgia, serif; margin: 36px 0 8px; }
-  p, li { color: var(--text); }
-  li { margin-bottom: 6px; }
-  .muted { color: var(--text-secondary); }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  footer { border-top: 1px solid var(--separator); padding-top: 20px; margin-top: 48px; font-size: 15px; }
-</style>
+<!-- the app icon, Hercl (D-159) -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20261202">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png?v=20261202">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261202">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the home page's styles, with the legal pages' own at the end; ?v= is the release, as in index.html -->
+<link rel="stylesheet" href="assets/site.css?v=20261202">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand" aria-hidden="true"><img src="assets/img/logo-sisyphus.png?v=20261029" width="32" height="40" alt=""></div>
-    <h1>Politique de <em>confidentialité</em></h1>
-    <p>Stedy, l’app de suivi de la progression des charges pour iPhone. En vigueur le 4 octobre 2026, mise à jour le 25 novembre 2026.</p>
-    <p class="lang"><a href="privacy.html" hreflang="en" lang="en">English</a></p>
+
+<!-- The legal pages wear the home page's Forge look (D-168): its header and footer, the night, cream and gold
+     (assets/site.css, "legal pages"). privacy.html is this page in English: make every change in both. -->
+
+<!-- the nav's glass filter, as on the home page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="liquid-glass" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="1" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index-fr.html" aria-label="Accueil Stedy"><img src="assets/img/app-icon.png?v=20261202" width="32" height="32" alt=""><span>Stedy</span></a>
+    <nav class="nav-pill" aria-label="Principal">
+      <a href="index-fr.html">Accueil</a>
+      <a href="index-fr.html#features">Fonctions</a>
+      <a href="index-fr.html#plans">Premium</a>
+      <a href="index-fr.html#faq">Questions</a>
+    </nav>
+    <a class="header-cta" href="index-fr.html#get">Obtenir Stedy</a>
   </div>
 </header>
-<main>
-  <div class="wrap">
+
+<main class="legal">
+  <div class="legal-glow" aria-hidden="true"></div>
+  <div class="legal-head">
+    <h1>Politique de <em>confidentialité</em></h1>
+    <p class="legal-lead">Stedy, le journal de musculation pour iPhone.<br>En vigueur le 4&nbsp;octobre&nbsp;2026, mise à jour le 2&nbsp;décembre&nbsp;2026.</p>
+    <p class="legal-lang"><a href="privacy.html" hreflang="en" lang="en">English</a></p>
+  </div>
+  <div class="legal-text">
     <section class="summary">
       <h2>En bref</h2>
       <ul>
@@ -101,7 +73,7 @@
     <p>Personne responsable de la protection des renseignements personnels : Abdallah Almansy, développeur et propriétaire de Stedy, <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a>.</p>
 
     <h2>Les données qui restent sur ton iPhone</h2>
-    <p>Tout ce que tu notes dans Stedy est stocké sur ton iPhone : tes entraînements, séries, charges et répétitions, tes exercices et types de journée, ton ressenti après une séance, ton plan, et les réponses d’À propos de toi et de configuration que tu donnes (comme ton unité, ton objectif, ton expérience, ton poids, ta taille, ta date de naissance, ton sexe et ta morphologie). Tes conversations avec l’assistant sont aussi stockées seulement sur ton iPhone. Sans compte, nous n’en recevons rien. Si tu te connectes, une sauvegarde de ces données (sans tes conversations avec l’assistant, tes photos, tes mesures ni ta posture) est gardée dans ton compte, comme décrit sous Sauvegarde du compte.</p>
+    <p>Tout ce que tu notes dans Stedy est stocké sur ton iPhone : tes entraînements et leurs heures, séries, charges et répétitions, tes exercices et types de journée, ton ressenti après une séance, ton plan, et les réponses d’À propos de toi et de configuration que tu donnes (comme ton unité, ton objectif, ton expérience, ton poids, ta taille, ta date de naissance, ton sexe et ta morphologie). Tes conversations avec l’assistant sont aussi stockées seulement sur ton iPhone. Sans compte, nous n’en recevons rien. Si tu te connectes, une sauvegarde de ces données (sans tes conversations avec l’assistant, tes photos, tes mesures ni ta posture) est gardée dans ton compte, comme décrit sous Sauvegarde du compte.</p>
     <ul>
       <li><strong>Tes photos.</strong> Ta photo de profil et tes photos de progression sont gardées dans Stedy, sur ton iPhone. Elles ne sont jamais téléversées et ne font partie d’aucune sauvegarde de Stedy. Stedy demande avant d’utiliser la caméra; choisir une photo dans ta photothèque passe par le sélecteur de photos d’Apple, alors Stedy voit seulement la photo que tu choisis.</li>
       <li><strong>Mesures et Posture.</strong> Si tu les utilises, la caméra de Stedy prend des photos de toi, et l’analyse d’image d’Apple, sur l’appareil, repère le contour et la position de ton corps pour estimer la largeur de tes épaules et de ta taille, et pour voir si tes épaules et tes hanches sont de niveau. Tout cela se fait sur ton iPhone. Les photos et les chiffres sont stockés seulement sur ton iPhone, ne font partie d’aucune sauvegarde de Stedy et ne servent jamais à la publicité. Ce sont des estimations, pas des mesures médicales.</li>
@@ -128,12 +100,12 @@
       <li>le service avec lequel tu t’es connecté, et un identifiant de compte.</li>
     </ul>
     <p>Si tu te connectes, Stedy garde aussi une sauvegarde dans ton compte (voir Sauvegarde du compte plus bas). Supabase enregistre aussi l’adresse IP et le type d’appareil de chaque session connectée; ces données disparaissent quand tu te déconnectes ou supprimes ton compte. Il garde aussi, pour une courte période (de un à sept jours, selon notre forfait), des journaux techniques des demandes, dont les demandes de connexion, qui peuvent contenir des adresses IP, puis les supprime automatiquement. La connexion est aussi gérée par Apple ou Google, selon leurs propres politiques de confidentialité.</p>
-    <p><strong>Supprimer ton compte :</strong> dans Stedy, touche ta photo en haut à gauche de l’accueil, ouvre ton profil et, sous Compte, touche Supprimer le compte. Cela retire de façon permanente ton compte, ses sessions et la sauvegarde de ton compte de Supabase, et retire Stedy de ta connexion Apple ou Google. Tes entraînements restent sur ton iPhone. Les journaux récents expirent d’eux-mêmes, comme décrit plus haut.</p>
+    <p><strong>Supprimer ton compte :</strong> dans Stedy, touche ta photo (ou l’icône de personne) en haut à gauche de l’accueil, ouvre ton profil et, sous Compte, touche Supprimer le compte. Cela retire de façon permanente ton compte, ses sessions et la sauvegarde de ton compte de Supabase, et retire Stedy de ta connexion Apple ou Google. Tes entraînements restent sur ton iPhone. Les journaux récents expirent d’eux-mêmes, comme décrit plus haut.</p>
 
     <h2>Sauvegarde du compte</h2>
     <p>Si tu es connecté, Stedy garde une sauvegarde de tes données dans ton compte, pour que tu puisses les récupérer sur un nouvel iPhone ou après avoir réinstallé l’app. Après chaque entraînement terminé, après une importation d’entraînements et quand tu te connectes, Stedy téléverse un fichier de sauvegarde dans Supabase. Il contient :</p>
     <ul>
-      <li>tes entraînements notés : dates, exercices, séries, charges et répétitions, la durée d’une séance, ton ressenti, et si tu as coché la créatine;</li>
+      <li>tes entraînements notés : dates et heures de début, exercices, séries et l’heure où chacune a été notée, charges et répétitions, la durée d’une séance, ton ressenti, et si tu as coché la créatine;</li>
       <li>tes exercices et types de journée, et ton plan : tes jours d’entraînement, tes jours de congé et l’ordre de tes entraînements;</li>
       <li>tes réponses d’À propos de toi et de configuration : unité, objectif, expérience, date de naissance, sexe, taille, poids et son historique, et morphologie;</li>
       <li>des choix dans l’app, comme ton thème.</li>
@@ -217,8 +189,22 @@
     <h2>Modifications de cette politique</h2>
     <p>Si Stedy commence à traiter les données autrement, nous mettrons à jour cette page et la date en haut avant que le changement arrive dans l’app, et si le changement te concerne, nous le dirons dans l’app.</p>
 
-    <footer class="muted">Dernière mise à jour : 25 novembre 2026 · <a href="terms-fr.html">Conditions d’utilisation</a> · <a href="privacy.html" hreflang="en" lang="en">English</a> · <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a></footer>
+    <p class="legal-end">Dernière mise à jour : 2 décembre 2026&nbsp;· <a href="terms-fr.html">Conditions d’utilisation</a>&nbsp;· <a href="privacy.html" hreflang="en" lang="en">English</a>&nbsp;· <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a></p>
   </div>
 </main>
+
+<footer class="site-footer">
+  <div class="foot-top">
+    <a class="logo foot-logo" href="index-fr.html" aria-label="Accueil Stedy"><img src="assets/img/app-icon.png?v=20261202" width="32" height="32" alt=""><span>Stedy</span></a>
+    <div class="foot-cols">
+      <div><p>Stedy</p><ul><li><a href="index-fr.html#features">Fonctions</a></li><li><a href="index-fr.html#plans">Gratuit et Premium</a></li><li><a href="index-fr.html#faq">Questions</a></li></ul></div>
+      <div><p>Aide</p><ul><li><a href="mailto:abdallah@stedyy.com">Soutien</a></li><li><a href="privacy-fr.html" aria-current="page">Politique de confidentialité</a></li><li><a href="terms-fr.html">Conditions d’utilisation</a></li><li><a href="health-data.html" hreflang="en" lang="en">Consumer Health Data</a></li></ul></div>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <p>© 2026 Stedy. Créé par Abdallah Almansy.</p>
+    <p>Stedy est un journal d’entraînement. Il ne donne pas d’avis médical; consulte un professionnel avant de commencer un nouveau programme.<br>Apple, iPhone, Apple Health et App Store sont des marques de commerce d’Apple Inc.</p>
+  </div>
+</footer>
 </body>
 </html>

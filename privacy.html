@@ -7,81 +7,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stedy Privacy Policy</title>
 <meta name="description" content="How the Stedy app handles your data: your workouts live on your iPhone, with an optional backup to your account.">
+<meta name="theme-color" content="#060505">
 <link rel="alternate" hreflang="en" href="https://stedyy.com/privacy.html">
 <link rel="alternate" hreflang="fr" href="https://stedyy.com/privacy-fr.html">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20261029">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261029">
-<style>
-  :root {
-    --background: #FAF6F0;
-    --surface: #FFFDFA;
-    --text: #4A1524;
-    --text-secondary: #7A4A55;
-    --accent: #7B1E34;
-    --hero-end: #4A1022;
-    --on-hero: #FFFFFF;
-    --separator: #EADDD8;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --background: #121214;
-      --surface: #1C1C1F;
-      --text: #F3F0EB;
-      --text-secondary: #A19C98;
-      --accent: #F3F0EB;
-      --separator: #2C2B2F;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  header {
-    background: linear-gradient(180deg, #7B1E34, var(--hero-end));
-    color: var(--on-hero);
-    padding: 56px 16px 40px;
-  }
-  .wrap { max-width: 680px; margin: 0 auto; }
-  .brand { display: flex; align-items: flex-end; height: 28px; margin-bottom: 20px; color: var(--on-hero); }
-  .brand img { display: block; width: auto; height: 40px; filter: drop-shadow(0 0 1px rgba(243, 217, 181, .8)); }
-  h1 { font: 400 40px/1.15 Georgia, serif; margin: 0 0 8px; }
-  h1 em { font-style: italic; }
-  header p { margin: 0; opacity: .85; }
-  header .lang { margin-top: 12px; }
-  header .lang a { color: var(--on-hero); }
-  main { padding: 32px 16px 64px; }
-  .summary {
-    background: var(--surface);
-    border-radius: 20px;
-    padding: 20px 24px;
-    box-shadow: 0 8px 24px rgba(74, 21, 36, .08);
-    margin-bottom: 32px;
-  }
-  .summary h2 { margin-top: 0; }
-  .summary ul { margin-bottom: 0; }
-  h2 { font: 400 26px/1.25 Georgia, serif; margin: 36px 0 8px; }
-  p, li { color: var(--text); }
-  li { margin-bottom: 6px; }
-  .muted { color: var(--text-secondary); }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  footer { border-top: 1px solid var(--separator); padding-top: 20px; margin-top: 48px; font-size: 15px; }
-</style>
+<!-- the app icon, Hercl (D-159) -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20261202">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png?v=20261202">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261202">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the home page's styles, with the legal pages' own at the end; ?v= is the release, as in index.html -->
+<link rel="stylesheet" href="assets/site.css?v=20261202">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand" aria-hidden="true"><img src="assets/img/logo-sisyphus.png?v=20261029" width="32" height="40" alt=""></div>
-    <h1>Privacy <em>Policy</em></h1>
-    <p>Stedy, the weight-progression tracker for iPhone. Effective 4 October 2026, updated 25 November 2026.</p>
-    <p class="lang"><a href="privacy-fr.html" hreflang="fr" lang="fr">Français</a></p>
+
+<!-- The legal pages wear the home page's Forge look (D-168): its header and footer, the night, cream and gold
+     (assets/site.css, "legal pages"). privacy-fr.html is this page in French: make every change in both. -->
+
+<!-- the nav's glass filter, as on the home page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="liquid-glass" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="1" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html" aria-label="Stedy home"><img src="assets/img/app-icon.png?v=20261202" width="32" height="32" alt=""><span>Stedy</span></a>
+    <nav class="nav-pill" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#plans">Premium</a>
+      <a href="index.html#faq">Questions</a>
+    </nav>
+    <a class="header-cta" href="index.html#get">Get Stedy</a>
   </div>
 </header>
-<main>
-  <div class="wrap">
+
+<main class="legal">
+  <div class="legal-glow" aria-hidden="true"></div>
+  <div class="legal-head">
+    <h1>Privacy <em>Policy</em></h1>
+    <p class="legal-lead">Stedy, the gym workout tracker for iPhone.<br>Effective 4&nbsp;October&nbsp;2026, updated 2&nbsp;December&nbsp;2026.</p>
+    <p class="legal-lang"><a href="privacy-fr.html" hreflang="fr" lang="fr">Français</a></p>
+  </div>
+  <div class="legal-text">
     <section class="summary">
       <h2>In short</h2>
       <ul>
@@ -101,7 +73,7 @@
     <p>Person in charge of the protection of personal information: Abdallah Almansy, developer and owner of Stedy, <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a>.</p>
 
     <h2>Data that stays on your iPhone</h2>
-    <p>Everything you log in Stedy is stored on your iPhone: your workouts, sets, weights and reps, your exercises and day types, how a session felt, your plan, and the About you and setup answers you give (such as your unit, goal, experience, body weight, height, date of birth, sex and build). Your Assistant conversations are also stored only on your iPhone. Without an account we never receive any of it. If you sign in, a backup of it (not your Assistant conversations, photos, Measurements or Posture) is kept in your account, as described under Account backup.</p>
+    <p>Everything you log in Stedy is stored on your iPhone: your workouts and when you did them, sets, weights and reps, your exercises and day types, how a session felt, your plan, and the About you and setup answers you give (such as your unit, goal, experience, body weight, height, date of birth, sex and build). Your Assistant conversations are also stored only on your iPhone. Without an account we never receive any of it. If you sign in, a backup of it (not your Assistant conversations, photos, Measurements or Posture) is kept in your account, as described under Account backup.</p>
     <ul>
       <li><strong>Your photos.</strong> Your profile photo and your progress photos are kept inside Stedy on your iPhone. They are never uploaded and are not in any Stedy backup. Stedy asks before using the camera; choosing a photo from your library uses Apple's photo picker, so Stedy sees only the photo you pick.</li>
       <li><strong>Measurements and Posture.</strong> If you use them, Stedy's camera takes photos of you, and Apple's on-device image analysis finds the outline and position of your body to estimate your shoulder and waist widths, and whether your shoulders and hips sit level. This happens on your iPhone. The photos and the numbers are stored only on your iPhone, are not in any Stedy backup, and are never used for advertising. They are estimates, not medical measurements.</li>
@@ -128,12 +100,12 @@
       <li>which service you signed in with, and an account ID.</li>
     </ul>
     <p>If you sign in, Stedy also keeps a backup in your account (see Account backup below). Supabase also records the IP address and device type of each signed-in session; these go when you sign out or delete your account. It also keeps technical logs of requests, sign-in requests among them, which can include IP addresses, for a short time (between one and seven days, depending on our plan), then deletes them automatically. Signing in is also handled by Apple or Google under their own privacy policies.</p>
-    <p><strong>Deleting your account:</strong> in Stedy, tap your photo at the top left of Home, open your profile, and under Account tap Delete account. This permanently removes your account, its sessions and your account backup from Supabase, and removes Stedy from your Apple or Google sign-in. Your workouts stay on your iPhone. Recent logs expire on their own, as described above.</p>
+    <p><strong>Deleting your account:</strong> in Stedy, tap your photo (or the person icon) at the top left of Home, open your profile, and under Account tap Delete account. This permanently removes your account, its sessions and your account backup from Supabase, and removes Stedy from your Apple or Google sign-in. Your workouts stay on your iPhone. Recent logs expire on their own, as described above.</p>
 
     <h2>Account backup</h2>
     <p>If you're signed in, Stedy keeps a backup of your data in your account, so you can get it back on a new iPhone or after reinstalling the app. After each workout you finish, after you import workouts, and when you sign in, Stedy uploads one backup file to Supabase. It contains:</p>
     <ul>
-      <li>your logged workouts: dates, exercises, sets, weights and reps, how long a session took, how it felt, and whether you ticked creatine;</li>
+      <li>your logged workouts: dates and start times, exercises, sets and the time each was logged, weights and reps, how long a session took, how it felt, and whether you ticked creatine;</li>
       <li>your exercises and day types, and your plan: your training days, days off, and the order of your workouts;</li>
       <li>your About you and setup answers: unit, goal, experience, date of birth, sex, height, body weight and its history, and build;</li>
       <li>app choices, such as your theme.</li>
@@ -145,7 +117,7 @@
     <p>Stedy checks Expo's update service for small app updates. That request sends technical information, such as the app version and the device platform, and a random ID for this installation, made when the app first opens. It isn't made from your device, your Apple Account or your Stedy account. Expo stores that ID and your IP address with a record of each request, and uses them to count active installs and failed updates. If an update fails to start, the error message goes to Expo, which keeps it in its logs for three days. None of this includes your workouts or your account.</p>
 
     <h2>Speed and error reports</h2>
-    <p>Stedy can send reports that help us find screens that are slow or break. <strong>Nothing is sent unless you allow it.</strong> Stedy asks once, on Home after setup and never during a workout: "Allow "Stedy" to send speed and error reports?" You can change your answer at any time in Preferences, under Reports. While reports are off, nothing is collected for later.</p>
+    <p>Stedy can send reports that help us find screens that are slow or break. <strong>Nothing is sent unless you allow it.</strong> Stedy asks once, on Home after setup and never during a workout: "Allow “Stedy” to send speed and error reports?" You can change your answer at any time in Preferences, under Reports. While reports are off, nothing is collected for later.</p>
     <p>If you allow them, Stedy sends to Expo, our app-services provider:</p>
     <ul>
       <li>how long the app takes to start, and how long each screen takes to appear, with the screen's name;</li>
@@ -217,8 +189,22 @@
     <h2>Changes to this policy</h2>
     <p>If Stedy starts handling data differently, we'll update this page and the date at the top before the change reaches the app, and if the change matters to you, we'll say so in the app.</p>
 
-    <footer class="muted">Last updated 25 November 2026 · <a href="terms.html">Terms of Use</a> · <a href="health-data.html">Consumer health data</a> · <a href="privacy-fr.html" hreflang="fr" lang="fr">Français</a> · <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a></footer>
+    <p class="legal-end">Last updated 2 December 2026&nbsp;· <a href="terms.html">Terms of Use</a>&nbsp;· <a href="health-data.html">Consumer health data</a>&nbsp;· <a href="privacy-fr.html" hreflang="fr" lang="fr">Français</a>&nbsp;· <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a></p>
   </div>
 </main>
+
+<footer class="site-footer">
+  <div class="foot-top">
+    <a class="logo foot-logo" href="index.html" aria-label="Stedy home"><img src="assets/img/app-icon.png?v=20261202" width="32" height="32" alt=""><span>Stedy</span></a>
+    <div class="foot-cols">
+      <div><p>Stedy</p><ul><li><a href="index.html#features">Features</a></li><li><a href="index.html#plans">Free and Premium</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
+      <div><p>Help</p><ul><li><a href="mailto:abdallah@stedyy.com">Support</a></li><li><a href="privacy.html" aria-current="page">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="health-data.html">Consumer Health Data</a></li></ul></div>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <p>© 2026 Stedy. Made by Abdallah Almansy.</p>
+    <p>Stedy is a training log. It doesn't give medical advice; check with a professional before starting a new program.<br>Apple, iPhone, Apple Health and App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
 </body>
 </html>

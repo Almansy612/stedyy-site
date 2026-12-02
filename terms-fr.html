@@ -7,81 +7,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conditions d’utilisation de Stedy</title>
 <meta name="description" content="Les conditions d’utilisation de l’app Stedy et de son abonnement Premium.">
+<meta name="theme-color" content="#060505">
 <link rel="alternate" hreflang="en" href="https://stedyy.com/terms.html">
 <link rel="alternate" hreflang="fr" href="https://stedyy.com/terms-fr.html">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20261029">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261029">
-<style>
-  :root {
-    --background: #FAF6F0;
-    --surface: #FFFDFA;
-    --text: #4A1524;
-    --text-secondary: #7A4A55;
-    --accent: #7B1E34;
-    --hero-end: #4A1022;
-    --on-hero: #FFFFFF;
-    --separator: #EADDD8;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --background: #121214;
-      --surface: #1C1C1F;
-      --text: #F3F0EB;
-      --text-secondary: #A19C98;
-      --accent: #F3F0EB;
-      --separator: #2C2B2F;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  header {
-    background: linear-gradient(180deg, #7B1E34, var(--hero-end));
-    color: var(--on-hero);
-    padding: 56px 16px 40px;
-  }
-  .wrap { max-width: 680px; margin: 0 auto; }
-  .brand { display: flex; align-items: flex-end; height: 28px; margin-bottom: 20px; color: var(--on-hero); }
-  .brand img { display: block; width: auto; height: 40px; filter: drop-shadow(0 0 1px rgba(243, 217, 181, .8)); }
-  h1 { font: 400 40px/1.15 Georgia, serif; margin: 0 0 8px; }
-  h1 em { font-style: italic; }
-  header p { margin: 0; opacity: .85; }
-  header .lang { margin-top: 12px; }
-  header .lang a { color: var(--on-hero); }
-  main { padding: 32px 16px 64px; }
-  .summary {
-    background: var(--surface);
-    border-radius: 20px;
-    padding: 20px 24px;
-    box-shadow: 0 8px 24px rgba(74, 21, 36, .08);
-    margin-bottom: 32px;
-  }
-  .summary h2 { margin-top: 0; }
-  .summary ul { margin-bottom: 0; }
-  h2 { font: 400 26px/1.25 Georgia, serif; margin: 36px 0 8px; }
-  p, li { color: var(--text); }
-  li { margin-bottom: 6px; }
-  .muted { color: var(--text-secondary); }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  footer { border-top: 1px solid var(--separator); padding-top: 20px; margin-top: 48px; font-size: 15px; }
-</style>
+<!-- the app icon, Hercl (D-159) -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20261202">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png?v=20261202">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261202">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the home page's styles, with the legal pages' own at the end; ?v= is the release, as in index.html -->
+<link rel="stylesheet" href="assets/site.css?v=20261202">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand" aria-hidden="true"><img src="assets/img/logo-sisyphus.png?v=20261029" width="32" height="40" alt=""></div>
-    <h1>Conditions <em>d’utilisation</em></h1>
-    <p>Stedy, l’app de suivi de la progression des charges pour iPhone. En vigueur le 5 octobre 2026, mise à jour le 25 novembre 2026.</p>
-    <p class="lang"><a href="terms.html" hreflang="en" lang="en">English</a></p>
+
+<!-- The legal pages wear the home page's Forge look (D-168): its header and footer, the night, cream and gold
+     (assets/site.css, "legal pages"). terms.html is this page in English: make every change in both. -->
+
+<!-- the nav's glass filter, as on the home page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="liquid-glass" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="1" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index-fr.html" aria-label="Accueil Stedy"><img src="assets/img/app-icon.png?v=20261202" width="32" height="32" alt=""><span>Stedy</span></a>
+    <nav class="nav-pill" aria-label="Principal">
+      <a href="index-fr.html">Accueil</a>
+      <a href="index-fr.html#features">Fonctions</a>
+      <a href="index-fr.html#plans">Premium</a>
+      <a href="index-fr.html#faq">Questions</a>
+    </nav>
+    <a class="header-cta" href="index-fr.html#get">Obtenir Stedy</a>
   </div>
 </header>
-<main>
-  <div class="wrap">
+
+<main class="legal">
+  <div class="legal-glow" aria-hidden="true"></div>
+  <div class="legal-head">
+    <h1>Conditions <em>d’utilisation</em></h1>
+    <p class="legal-lead">Stedy, le journal de musculation pour iPhone.<br>En vigueur le 5&nbsp;octobre&nbsp;2026, mise à jour le 25&nbsp;novembre&nbsp;2026.</p>
+    <p class="legal-lang"><a href="terms.html" hreflang="en" lang="en">English</a></p>
+  </div>
+  <div class="legal-text">
     <section class="summary">
       <h2>En bref</h2>
       <ul>
@@ -136,8 +108,22 @@
     <h2>Modifications de ces conditions</h2>
     <p>Si nous modifions ces conditions, nous mettrons à jour cette page et la date en haut. Si un changement touche ta façon d’utiliser Stedy ou de le payer, nous te le dirons dans l’app avant qu’il s’applique.</p>
 
-    <footer class="muted">En vigueur le 5 octobre 2026, mise à jour le 25 novembre 2026 · <a href="privacy-fr.html">Politique de confidentialité</a> · <a href="terms.html" hreflang="en" lang="en">English</a> · <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a></footer>
+    <p class="legal-end">En vigueur le 5 octobre 2026, mise à jour le 25 novembre 2026&nbsp;· <a href="privacy-fr.html">Politique de confidentialité</a>&nbsp;· <a href="terms.html" hreflang="en" lang="en">English</a>&nbsp;· <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a></p>
   </div>
 </main>
+
+<footer class="site-footer">
+  <div class="foot-top">
+    <a class="logo foot-logo" href="index-fr.html" aria-label="Accueil Stedy"><img src="assets/img/app-icon.png?v=20261202" width="32" height="32" alt=""><span>Stedy</span></a>
+    <div class="foot-cols">
+      <div><p>Stedy</p><ul><li><a href="index-fr.html#features">Fonctions</a></li><li><a href="index-fr.html#plans">Gratuit et Premium</a></li><li><a href="index-fr.html#faq">Questions</a></li></ul></div>
+      <div><p>Aide</p><ul><li><a href="mailto:abdallah@stedyy.com">Soutien</a></li><li><a href="privacy-fr.html">Politique de confidentialité</a></li><li><a href="terms-fr.html" aria-current="page">Conditions d’utilisation</a></li><li><a href="health-data.html" hreflang="en" lang="en">Consumer Health Data</a></li></ul></div>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <p>© 2026 Stedy. Créé par Abdallah Almansy.</p>
+    <p>Stedy est un journal d’entraînement. Il ne donne pas d’avis médical; consulte un professionnel avant de commencer un nouveau programme.<br>Apple, iPhone, Apple Health et App Store sont des marques de commerce d’Apple Inc.</p>
+  </div>
+</footer>
 </body>
 </html>

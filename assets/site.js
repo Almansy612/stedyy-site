@@ -258,8 +258,8 @@
         canvas.className = 'plate-still';
         canvas.setAttribute('aria-hidden', 'true');
         box.querySelector('.plate-box').appendChild(canvas);
-        // tipped back to show its depth, as if it lay on a bench
-        return { canvas, design: box.dataset.design, pose: { spin: -.3, leanX: .16, leanY: .62 } };
+        // at the app's resting angle, facing you as on Home and the paywall (and as the picture before it)
+        return { canvas, design: box.dataset.design, pose: { spin: 0, leanX: 0, leanY: 0 } };
       });
       await m.paintStills(targets);
       requestAnimationFrame(() => boxes.forEach((box) => box.classList.add('gl')));

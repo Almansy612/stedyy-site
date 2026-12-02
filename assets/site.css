@@ -888,6 +888,67 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--gold); }
 .foot-cols a { font-size: 16px; line-height: 1.2; color: var(--cream); transition: color .2s var(--ease); }
 .foot-cols a:hover { color: var(--gold); }
 .foot-legal { margin-top: 120px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.9; color: rgba(244, 237, 228, .55); }
+.foot-cols a[aria-current="page"] { color: var(--gold); }
+
+/* ---------- legal pages: privacy, terms, consumer health data ---------- */
+/* privacy.html and the rest wear the home page's header and footer. A calm forge light over the title, then
+   plain reading: one column, cream text a little softened, Georgia headings, gold links and bullets. */
+
+.legal { position: relative; isolation: isolate; padding: 144px var(--gutter) 0; }
+@media (min-width: 1024px) { .legal { padding-top: 200px; } }
+/* the forge's light from above, its white-hot heart small: warmth, not a show. Sized in px and vw inside the
+   page's own width, so nothing reaches past the edge of a phone */
+.legal-glow {
+  position: absolute; inset: 0 0 auto 0; z-index: -1; height: 720px; pointer-events: none;
+  background:
+    radial-gradient(max(216px, 18vw) 187px at 50% 0%, rgba(255, 228, 186, .3), rgba(255, 228, 186, 0) 100%),
+    radial-gradient(max(408px, 34vw) 346px at 50% 0%, rgba(226, 96, 26, .32), rgba(226, 96, 26, 0) 100%),
+    radial-gradient(max(720px, 60vw) 504px at 50% 0%, rgba(118, 36, 8, .42), rgba(118, 36, 8, 0) 100%);
+  -webkit-mask-image: linear-gradient(#000 30%, transparent);
+  mask-image: linear-gradient(#000 30%, transparent);
+}
+.legal-head, .legal-text { max-width: 680px; margin: 0 auto; }
+.legal-head h1 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+@media (min-width: 640px) { .legal-head h1 { font-size: 56px; } }
+@media (min-width: 1024px) { .legal-head h1 { font-size: 64px; } }
+.legal-lead { margin-top: 20px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+@media (min-width: 1024px) { .legal-lead { font-size: 18px; } }
+/* the other language, as a small frosted pill */
+.legal-lang { margin-top: 20px; }
+.legal-lang a {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid rgba(244, 237, 228, .16);
+  background: linear-gradient(rgba(244, 237, 228, .02), rgba(244, 237, 228, .08));
+  font-size: 14px; font-weight: 500; letter-spacing: .02em;
+  transition: border-color .2s var(--ease);
+}
+.legal-lang a:hover { border-color: rgba(var(--gold-rgb), .6); }
+
+.legal-text { margin-top: 48px; }
+.legal-text h2 { margin: 56px 0 14px; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+@media (min-width: 1024px) { .legal-text h2 { margin-top: 64px; font-size: 32px; } }
+.legal-text p, .legal-text li { font-size: 17px; line-height: 1.65; color: rgba(244, 237, 228, .8); text-wrap: pretty; }
+.legal-text p + p, .legal-text p + ul, .legal-text ul + p { margin-top: 14px; }
+.legal-text ul { display: flex; flex-direction: column; gap: 10px; }
+.legal-text li { position: relative; padding-left: 22px; }
+.legal-text li::before { content: ""; position: absolute; left: 3px; top: .74em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.legal-text strong { font-weight: 600; color: var(--cream); }
+.legal-text a {
+  color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px;
+  text-decoration-color: rgba(var(--gold-rgb), .45); text-underline-offset: 3px;
+  transition: color .2s var(--ease), text-decoration-color .2s var(--ease);
+}
+.legal-text a:hover { color: var(--gold-light); text-decoration-color: currentColor; }
+/* In short: one frosted card, its heading a small gold label like the paywall's STEDY PREMIUM */
+.legal .summary {
+  padding: 24px 20px; border-radius: 24px;
+  background: linear-gradient(rgba(244, 237, 228, .1), rgba(244, 237, 228, .04));
+  box-shadow: inset 0 0 0 1px rgba(244, 237, 228, .08);
+}
+@media (min-width: 640px) { .legal .summary { padding: 32px; border-radius: 28px; } }
+.legal .summary h2 { margin: 0 0 18px; font-family: var(--font); font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.legal .summary li { color: rgba(244, 237, 228, .88); }
+.legal-text .legal-end { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.7; color: var(--muted); }
 
 /* ---------- Reduce Motion: no pinned show, nothing loops ---------- */
 

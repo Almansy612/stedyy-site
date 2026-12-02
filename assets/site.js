@@ -1,5 +1,5 @@
-/* Stedy landing page: builds the phones, runs the scroll-driven opening (with the three.js
-   plate from plate3d.js when the browser can show it), the panel rail, the steps and the questions. */
+/* Stedy landing page: builds the phones, runs the scroll-driven opening (with the app's own 3D plate from
+   plate3d.js when the browser can show it), the panel rail, the steps and the questions. */
 (() => {
   'use strict';
 
@@ -14,48 +14,15 @@
   const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const easeOutBack = (t) => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2);
-  const SVG = 'http://www.w3.org/2000/svg';
 
-  function plateFace(kind, cls) {
-    const svg = document.createElementNS(SVG, 'svg');
-    svg.setAttribute('viewBox', '0 0 400 400');
-    if (cls) svg.setAttribute('class', cls);
-    const use = document.createElementNS(SVG, 'use');
-    use.setAttribute('href', '#plate-' + kind);
-    svg.appendChild(use);
-    return svg;
-  }
-
-  // ---------- phones: one template, cloned ----------
-  const tpl = document.getElementById('phone-tpl');
+  // ---------- phones: one template per screen (Home, the live log), cloned ----------
   document.querySelectorAll('[data-phone]').forEach((host) => {
+    const kind = host.dataset.phone; // hero, home or log
+    const tpl = document.getElementById(kind === 'log' ? 'phone-log' : 'phone-home');
     const phone = tpl.content.firstElementChild.cloneNode(true);
-    // the hero's plate is its own element (except with Reduce Motion); the small phones show a flat one in the same spot
-    if (host.dataset.phone !== 'hero' || reduceMotion) phone.querySelector('.plate-slot').appendChild(plateFace('burgundy'));
+    // the hero's plate is its own element that rises out of the phone (except with Reduce Motion)
+    if (kind === 'hero' && !reduceMotion) phone.querySelector('.plate-slot img').remove();
     host.replaceWith(phone);
-  });
-
-  // ---------- CSS plates: the stand-in until (or unless) the three.js plate is ready ----------
-  const EDGES = 12;
-  document.querySelectorAll('[data-plate]').forEach((host) => {
-    const kind = host.dataset.plate;
-    const wrap = document.createElement('div');
-    wrap.className = 'plate3d' + (kind === 'steel' ? ' steel' : '');
-    const body = document.createElement('div');
-    body.className = 'body';
-    for (let i = 0; i < EDGES; i++) {
-      const edge = document.createElement('div');
-      edge.className = 'edge';
-      edge.style.setProperty('--z', (i / (EDGES - 1) - .5).toFixed(3));
-      body.appendChild(edge);
-    }
-    body.appendChild(plateFace(kind, 'face back'));
-    body.appendChild(plateFace(kind, 'face'));
-    const sheen = document.createElement('div');
-    sheen.className = 'sheen';
-    body.appendChild(sheen);
-    wrap.appendChild(body);
-    host.replaceWith(wrap);
   });
 
   if (STORE_URL) {
@@ -75,7 +42,6 @@
   const rig = stage.querySelector('.rig');
   const phoneWrap = rig.querySelector('.phone-wrap');
   const plate = rig.querySelector('.hero-plate');
-  const plate3d = plate.querySelector('.plate3d');
   const copy = stage.querySelector('.plate-copy');
   const pills = [...stage.querySelectorAll('.pill')];
   const css = (el, name, value) => el.style.setProperty(name, value);
@@ -101,31 +67,41 @@
     return total > 0 ? clamp(-r.top / total) : 0;
   }
 
+  // Home's plate on the phone, in stage pixels: its square view (210 pt, the app's PLATE_LOGO_SIZE) and its
+  // centre, under the round buttons (the view's top is 109 pt down the screen).
+  function phonePlate(rigY) {
+    const pw = rig.offsetWidth;
+    const pt = pw * .952 / 393; // one app point: the screen is 95.2% of the phone and 393 pt wide
+    return { view: 210 * pt, cy: rigY + pw * .024 + (109 + 105) * pt };
+  }
+  // where it ends up: high on the stage, large, clear of the header. It faces you there (as on the paywall),
+  // so it is sized to leave the pills room around it: the disc is 82% of this view.
+  const bigView = () => Math.min(innerHeight * .5, innerWidth * .66, 560);
+
   // Reduce Motion: nothing travels; the opening fades into the plate scene and back
   function renderCalm(p) {
     const vh = innerHeight;
-    const vw = innerWidth;
-    const em = rig.offsetWidth * .0371;
     const t = easeInOut(range(p, .35, .6));
     const rigY = Math.max(vh * .605, copy0.offsetTop + copy0.offsetHeight + 48);
     css(rig, '--rig-y', rigY.toFixed(1) + 'px');
     css(copy0, '--copy0-o', (1 - t).toFixed(3));
     css(copy0, '--copy0-y', '0px');
     copy0.style.pointerEvents = t > .5 ? 'none' : '';
-    css(aurora, '--aurora-y', (vh * .2).toFixed(1) + 'px');
-    css(aurora, '--aurora-o', '.85');
+    // the glow's bright heart sits behind the phone, then behind the plate: it fades out and back in
+    // rather than travel, so nothing moves
+    const away = range(p, .35, .6);
+    css(aurora, '--aurora-y', (away < .5 ? vh * .2 : vh * .36 - 500).toFixed(1) + 'px');
+    css(aurora, '--aurora-o', (.85 * Math.abs(1 - 2 * away)).toFixed(3));
     css(phoneWrap, '--phone-o', (1 - t).toFixed(3));
     css(phoneWrap, '--phone-s', '1');
     if (gl) {
-      gl.set({ cx: stage.clientWidth / 2, cy: vh * .36, d: Math.min(vh * .56, vw * .66, 560), rx: 48, ry: -18, rz: -40, free: 1 });
+      gl.set({ cx: stage.clientWidth / 2, cy: vh * .36, view: bigView(), spin: 0, tip: 0, free: 1 });
       stage.querySelector('.plate-gl').style.opacity = t.toFixed(3);
     } else {
-      const d0 = em * 14.6;
-      css(plate, '--plate-y', (vh * .36 - (rigY + em * 9.25 + d0 / 2)).toFixed(1) + 'px');
-      css(plate, '--plate-s', (Math.min(vh * .5, vw * .62, 520) / d0).toFixed(4));
-      css(plate3d, '--rx', '40deg');
-      css(plate3d, '--ry', '-16deg');
-      css(plate3d, '--rz', '-38deg');
+      const from = phonePlate(rigY);
+      css(plate, '--plate-y', (vh * .36 - from.cy).toFixed(1) + 'px');
+      css(plate, '--plate-s', (bigView() / from.view).toFixed(4));
+      css(plate, '--plate-r', '0deg');
       plate.style.opacity = t.toFixed(3);
     }
     css(copy, '--copy-o', t.toFixed(3));
@@ -146,8 +122,6 @@
   function renderHero(p) {
     if (reduceMotion) return renderCalm(p);
     const vh = innerHeight;
-    const vw = innerWidth;
-    const em = rig.offsetWidth * .0371; // the phone's own unit (16px at full size)
     const copyBottom = copy0.offsetTop + copy0.offsetHeight;
 
     // 1. the words leave, the phone rises from under them to near the top
@@ -160,30 +134,25 @@
     css(copy0, '--copy0-y', (-120 * easeOut(range(p, 0, .22))).toFixed(1) + 'px');
     copy0.style.pointerEvents = out > .5 ? 'none' : '';
 
-    // the light rides behind the phone, then fills the stage
-    css(aurora, '--aurora-y', (rigY - vh * .115).toFixed(1) + 'px');
-    css(aurora, '--aurora-o', lerp(.75, 1, range(p, .05, .3)).toFixed(3));
-
-    // 2. the plate leaves the screen: it grows, rises and tips back while the phone fades
+    // 2. the plate leaves Home: it grows and rises, making one full turn on its axle and tipping back as it
+    //    comes off the screen, then settles face on while the phone fades; out, it turns over like a coin
     const lift = easeInOut(range(p, .3, .58));
-    const tilt = easeInOut(range(p, .36, .72));
-    const d0 = em * 14.6;
-    const center0 = rigY + em * 9.25 + d0 / 2;
-    const spin = lerp(0, -40, tilt) - 50 * range(p, .5, 1); // it turns on its axle as you scroll
+    const from = phonePlate(rigY);
+    const view = lerp(from.view, bigView(), lift);
+    const cy = lerp(from.cy, vh * .36, lift);
+
+    // the forge's glow rides behind the phone and fills the stage; as the plate comes out, the glow's bright
+    // heart (the middle of the 1000px aurora) moves up behind the plate, so the words under the plate sit on
+    // the deeper glow and their gold stays readable
+    css(aurora, '--aurora-y', lerp(rigY - vh * .115, cy - 500, lift).toFixed(1) + 'px');
+    css(aurora, '--aurora-o', lerp(.75, 1, range(p, .05, .3)).toFixed(3));
+    const spin = -2 * Math.PI * lift;
     if (gl) {
-      const d1 = Math.min(vh * .56, vw * .66, 560);
-      gl.set({
-        cx: stage.clientWidth / 2, cy: lerp(center0, vh * .36, lift), d: lerp(d0, d1, lift),
-        rx: lerp(0, 48, tilt), ry: lerp(0, -18, tilt), rz: spin, free: lift,
-      });
+      gl.set({ cx: stage.clientWidth / 2, cy, view, spin, tip: .5 * Math.sin(Math.PI * lift), free: lift });
     } else {
-      const d1 = Math.min(vh * .5, vw * .62, 520);
-      css(plate, '--plate-y', lerp(0, vh * .36 - center0, lift).toFixed(1) + 'px');
-      css(plate, '--plate-s', lerp(1, d1 / d0, lift).toFixed(4));
-      css(plate3d, '--rx', lerp(0, 40, tilt).toFixed(2) + 'deg');
-      css(plate3d, '--ry', lerp(0, -16, tilt).toFixed(2) + 'deg');
-      css(plate3d, '--rz', spin.toFixed(2) + 'deg');
-      css(plate3d, '--sheen', lerp(88, 12, range(p, .3, .95)).toFixed(1) + '%');
+      css(plate, '--plate-y', (cy - from.cy).toFixed(1) + 'px');
+      css(plate, '--plate-s', (view / from.view).toFixed(4));
+      css(plate, '--plate-r', (-spin * 180 / Math.PI).toFixed(2) + 'deg');
     }
     const fade = easeInOut(range(p, .36, .56));
     css(phoneWrap, '--phone-o', (1 - fade).toFixed(3));
@@ -210,7 +179,7 @@
       css(pill, '--y', lerp(12, 0, easeOut(t)).toFixed(1) + 'px');
     });
 
-    // 5. the end: darkness rises from the bottom through dots that shrink, so the glow fades into the page
+    // 5. the end: night rises from the bottom through dots that shrink, so the glow fades into the page
     css(band, '--dis-y', (100 * (1 - easeInOut(range(p, .78, 1)))).toFixed(2) + '%');
   }
 
@@ -226,7 +195,7 @@
     band.height = Math.round(h * dpr);
     const g = band.getContext('2d');
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = '#080405';
+    g.fillStyle = '#060505'; // the Forge's night, the page colour
     g.fillRect(0, 0, w, h);
     g.globalCompositeOperation = 'destination-out';
     const step = 4; // the same spacing as the glow's grain
@@ -260,24 +229,26 @@
   }
   renderHero(shown);
 
-  // the real 3D plate: three.js loads after the page; until then, or without WebGL, the CSS plate shows
-  import('./plate3d.js?v=20261029') // the same ?v= as index.html's modulepreload, so it loads once
+  // the app's 3D plate: three.js loads after the page; until then, or without WebGL, the app's own
+  // pictures of the plates show
+  import('./plate3d.js?v=20261202') // the same ?v= as index.html's modulepreload, so it loads once
     .then(async (m) => {
       gl = await m.createHero(stage, { reduceMotion });
-      renderHero(shown); // draw its first frame, then cross-fade from the CSS plate
+      renderHero(shown); // draw its first frame, then cross-fade from the picture
       requestAnimationFrame(() => stage.classList.add('gl'));
-      const boxes = [...document.querySelectorAll('.plan-visual')];
+      const boxes = [...document.querySelectorAll('.plan-visual[data-design]')];
       const targets = boxes.map((box) => {
         const canvas = document.createElement('canvas');
         canvas.className = 'plate-still';
         canvas.setAttribute('aria-hidden', 'true');
-        box.appendChild(canvas);
-        return { canvas, kind: box.closest('.plan.free') ? 'steel' : 'burgundy', rx: 58, ry: 0, rz: -24 };
+        box.querySelector('.plate-box').appendChild(canvas);
+        // tipped back to show its depth, as if it lay on a bench
+        return { canvas, design: box.dataset.design, pose: { spin: -.3, leanX: .16, leanY: .62 } };
       });
       await m.paintStills(targets);
       requestAnimationFrame(() => boxes.forEach((box) => box.classList.add('gl')));
     })
-    .catch((err) => console.warn('Stedy: the 3D plate could not load, so the flat one stays.', err));
+    .catch((err) => console.warn('Stedy: the 3D plate could not load, so the pictures of it stay.', err));
 
   // ---------- feature rail: drag with a mouse too ----------
   document.querySelectorAll('[data-rail]').forEach((rail) => {

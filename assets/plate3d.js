@@ -1,216 +1,150 @@
-/* The weight plate in real 3D (three.js): a lathe-turned bumper plate with a steel hub,
-   lit by the page's rose light. site.js decides where it sits on every frame. */
+/* Stedy's 3D plate on stedyy.com: the app's own plate (assets/plate/, compiled from the app's
+   src/components/plate-logo/plate-scene.ts with its grain and print), lit in the Forge's gold and cream as
+   the paywall lights it (paywall-plate.tsx). The hero's plate starts on the phone's Home, rises out of it,
+   then turns over like a coin through the Forge's four plates with the paywall's own motion
+   (paywall-motion.ts). site.js decides where it sits on every frame. */
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createPlateScene, REST } from './plate/plate-scene.js?v=20261202';
 
-const FONT = '-apple-system, "SF Pro Display", Inter, "Segoe UI", sans-serif';
-// Stedy's mark (D-112): Sisyphus climbing a strip of ground that follows the plate's own circle, one image
-// covering -0.8R..0.8R around the plate's centre; the plates wait for it before drawing their faces
-const MARK = new Image();
-MARK.src = new URL('img/plate-mark.png?v=20261029', import.meta.url).href;
-const markReady = MARK.decode().catch(() => {}); // without it the face simply has no mark
-const rad = THREE.MathUtils.degToRad;
+const V = '?v=20261202';
 
-// faceShade darkens the recessed face a touch, so the raised rim stands out
-const LOOKS = {
-  burgundy: {
-    body: '#4f0f20', roughness: .55, metalness: 0, clearcoat: .45, sheen: .12, sheenColor: '#ff7a9a', env: .25,
-    glyph: 'rgba(252, 238, 241, .92)', faceShade: ['rgba(255, 255, 255, .07)', 'rgba(0, 0, 0, .28)'],
-  },
-  steel: {
-    body: '#8f8a8d', roughness: .34, metalness: .85, clearcoat: .15, sheen: 0, sheenColor: '#ffffff', env: .75,
-    glyph: 'rgba(30, 26, 28, .8)', faceShade: ['rgba(255, 255, 255, .1)', 'rgba(0, 0, 0, .16)'],
-  },
+// The paywall's light on every design, whatever the theme: halo gold, light cream, shade iron (Forge tokens).
+const LIGHT = { halo: '#E3B26F', light: '#F4EDE4', shade: '#2A2420' };
+
+// Each design's rubber, hub and lip, from the app's PlateSkins (theme.ts).
+const SKINS = {
+  'hephaestus-anvil': { body: '#2A2F35', steel: '#B4BCC3', rim: '#E07F36' },
+  'milos-bull': { body: '#3C2A1F', steel: '#C98B4E', rim: '#C98B4E' },
+  'hestias-flame': { body: '#47201F', steel: '#B07A4A', rim: '#D6A26C' },
+  'athenas-olive': { body: '#384322', steel: '#C9C2A0', rim: '#A9BA86' },
+  'nemean-gold': { body: '#512E34', steel: '#D6A45F', rim: '#D6A45F' },
 };
 
-// half-profiles, [radius, half-thickness] from the inside out; the back face mirrors them
-const BODY = [[.270, .028], [.300, .034], [.318, .034], [.334, .029], [.818, .029], [.846, .037], [.868, .044], [.884, .046], [.954, .046], [.976, .043], [.993, .034], [1, .021]];
-const HUB = [[.111, .041], [.119, .048], [.131, .051], [.236, .051], [.255, .046], [.272, .033]];
+// The Forge's four: setup forges one of them from your answers. The hero turns through them in this order.
+export const FORGE_FOUR = ['hephaestus-anvil', 'milos-bull', 'hestias-flame', 'athenas-olive'];
 
-// the profile as one closed loop (hole wall down, back face out, rim up, front face in) so the normals face outward
-function lathe(half) {
-  const pts = [new THREE.Vector2(half[0][0], half[0][1])];
-  for (const [r, h] of half) pts.push(new THREE.Vector2(r, -h));
-  for (let i = half.length - 1; i >= 0; i--) pts.push(new THREE.Vector2(half[i][0], half[i][1]));
-  return new THREE.LatheGeometry(pts, 160);
+// The paywall's coin turn (paywall-motion.ts): each design faces you HOLD seconds, swaying a little as if it
+// hung on a peg, then the plate turns over on its upright axis in TURN seconds and the next design comes
+// round. The design changes only while the plate is edge-on, so nothing pops.
+const HOLD = 2.8;
+const TURN = 1.2;
+const CYCLE = HOLD + TURN;
+const EDGE = Math.PI / 2 - REST.y;
+const easeInOutCubic = (f) => (f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2);
+function coinPose(t) {
+  const cycle = Math.floor(t / CYCLE);
+  const into = t - cycle * CYCLE;
+  const turned = into < HOLD ? 0 : Math.PI * easeInOutCubic(Math.min(1, (into - HOLD) / TURN));
+  const over = turned >= EDGE;
+  return {
+    index: cycle + (over ? 1 : 0),
+    turning: into >= HOLD,
+    spin: .07 * Math.sin(2 * Math.PI * t / 9),
+    leanX: over ? turned - Math.PI : turned,
+    leanY: .06 * Math.sin(2 * Math.PI * t / 6.5),
+  };
 }
 
-// the face's lettering on a ring that lies just above the recessed face
-function faceDecal(look, anisotropy) {
-  const size = 1024;
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const g = c.getContext('2d');
-  const unit = size / 2 / .815; // canvas pixels per plate radius (the ring spans ±0.815)
-  const mid = size / 2;
-  // the recessed face: a soft light-to-shade wash, then fine turned rings that glint as it spins
-  const wash = g.createLinearGradient(mid - .8 * unit, mid - .8 * unit, mid + .8 * unit, mid + .8 * unit);
-  wash.addColorStop(0, look.faceShade[0]);
-  wash.addColorStop(1, look.faceShade[1]);
-  g.fillStyle = wash;
-  g.beginPath();
-  g.arc(mid, mid, .815 * unit, 0, Math.PI * 2);
-  g.arc(mid, mid, .335 * unit, 0, Math.PI * 2, true);
-  g.fill();
-  g.strokeStyle = 'rgba(255, 255, 255, .035)';
-  g.lineWidth = 1.5;
-  for (let r = .35; r < .81; r += .012) {
-    g.beginPath();
-    g.arc(mid, mid, r * unit, 0, Math.PI * 2);
-    g.stroke();
+// Each face is fetched once, whichever plate asks for it first.
+const faces = new Map();
+function faceImage(design) {
+  if (!faces.has(design)) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = new URL(`img/plates/${design}.png${V}`, import.meta.url).href;
+    faces.set(design, img.decode().then(() => img));
   }
-  g.fillStyle = look.glyph;
-  g.strokeStyle = look.glyph;
-
-  // Stedy's mark, on the face around the hub
-  if (MARK.naturalWidth) g.drawImage(MARK, mid - .8 * unit, mid - .8 * unit, 1.6 * unit, 1.6 * unit);
-
-  // the weight, and the name spaced out under it
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.font = `700 ${Math.round(.15 * unit)}px ${FONT}`;
-  g.fillText('20 KG', mid, mid + .54 * unit);
-  g.font = `600 ${Math.round(.05 * unit)}px ${FONT}`;
-  const word = 'STEDY';
-  const track = .03 * unit;
-  const widths = [...word].map((ch) => g.measureText(ch).width);
-  let cx = mid - (widths.reduce((a, b) => a + b, 0) + track * (word.length - 1)) / 2;
-  g.textAlign = 'left';
-  [...word].forEach((ch, i) => {
-    g.fillText(ch, cx, mid + .7 * unit);
-    cx += widths[i] + track;
-  });
-
-  // two hairline grooves that catch the light as it turns
-  g.globalAlpha = .2;
-  g.lineWidth = 2;
-  for (const r of [.36, .79]) {
-    g.beginPath();
-    g.arc(mid, mid, r * unit, 0, Math.PI * 2);
-    g.stroke();
-  }
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = anisotropy;
-  return tex;
+  return faces.get(design);
 }
 
-function buildPlate(kind, anisotropy) {
-  const look = LOOKS[kind];
-  const body = new THREE.MeshPhysicalMaterial({
-    color: look.body, roughness: look.roughness, metalness: look.metalness,
-    clearcoat: look.clearcoat, clearcoatRoughness: .4,
-    sheen: look.sheen, sheenColor: new THREE.Color(look.sheenColor), sheenRoughness: .6,
-    envMapIntensity: look.env,
-  });
-  const steel = new THREE.MeshStandardMaterial({ color: '#ebe8ea', metalness: 1, roughness: .2, envMapIntensity: 1.3 });
-  const tex = faceDecal(look, anisotropy);
-  const decalMat = new THREE.MeshStandardMaterial({
-    map: tex, bumpMap: tex, bumpScale: 1.2, transparent: true, roughness: .35,
-    depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2,
-  });
-
-  const model = new THREE.Group();
-  model.add(new THREE.Mesh(lathe(BODY), body));
-  model.add(new THREE.Mesh(lathe(HUB), steel));
-  const decal = new THREE.Mesh(new THREE.RingGeometry(.335, .815, 160), decalMat);
-  decal.rotation.x = -Math.PI / 2; // flat on the front face
-  decal.position.y = .0296;
-  model.add(decal);
-  model.rotation.x = Math.PI / 2; // the axle points at the camera, so the face looks at you
-
-  const spinner = new THREE.Group(); // turns the plate on its own axle
-  spinner.add(model);
-  const root = new THREE.Group(); // where it is, how big, how it's tipped
-  root.add(spinner);
-  return { root, spinner };
+function faceTexture(img, renderer) {
+  const texture = new THREE.Texture(img);
+  // top row first, the way the app reads its faces (the scene turns the ring's v over to keep them upright)
+  texture.flipY = false;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  texture.anisotropy = Math.max(1, Math.min(4, renderer.capabilities.getMaxAnisotropy()));
+  texture.needsUpdate = true;
+  return texture;
 }
 
-function dispose(object) {
-  object.traverse((o) => {
-    if (!o.isMesh) return;
-    o.geometry.dispose();
-    if (o.material.map) o.material.map.dispose();
-    o.material.dispose();
-  });
+async function buildPlate(design, renderer) {
+  const img = await faceImage(design);
+  return createPlateScene({ ...LIGHT, ...SKINS[design], printRelief: .002 }, faceTexture(img, renderer));
 }
 
 function makeRenderer(canvas, extra = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, ...extra });
-  renderer.toneMapping = THREE.NeutralToneMapping; // keeps the burgundy's hue; ACES washed it toward pink
-  renderer.toneMappingExposure = 1;
+  // as in the app: the studio's reflections roll off softly instead of clipping to flat white
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.setClearColor(0x000000, 0);
   return renderer;
 }
 
-// soft room reflections for the steel, a warm key light, and the page's rose light from behind and below
-function makeScene(renderer) {
-  const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-  pmrem.dispose();
-  const key = new THREE.DirectionalLight('#fff3f5', 1.7);
-  key.position.set(-3, 4, 5);
-  const rim = new THREE.DirectionalLight('#ff7a9a', 3);
-  rim.position.set(3, -3, -2.5);
-  const under = new THREE.DirectionalLight('#ffb3c4', .9);
-  under.position.set(0, -4, 3);
-  scene.add(key, rim, under);
-  return scene;
+// Puts the plate's square view (`view` CSS px wide) with its centre at (cx, cy) on a canvas w × h. The camera
+// stays square on the plate, exactly as in the app; the canvas is a window onto that larger view.
+function place(camera, w, h, cx, cy, view) {
+  camera.aspect = 1;
+  camera.setViewOffset(view, view, view / 2 - cx, view / 2 - cy, w, h);
+  camera.updateProjectionMatrix();
 }
 
 /* The hero plate: one canvas over the whole stage. set() places it from screen numbers:
-   cx, cy, d in CSS pixels, rx, ry, rz in degrees, free 0..1 (how far it has left the phone). */
+   cx, cy (its centre) and view (its square view's width) in CSS pixels; spin (on its axle) and tip
+   (tipped back) in radians; free 0..1, how far it has left the phone. */
 export async function createHero(stage, { reduceMotion }) {
-  await Promise.all([document.fonts.ready, markReady]); // the lettering uses the page's font
   const canvas = document.createElement('canvas');
   canvas.className = 'plate-gl';
   canvas.setAttribute('aria-hidden', 'true');
   const renderer = makeRenderer(canvas, { powerPreference: 'high-performance' });
-  const scene = makeScene(renderer);
-  const camera = new THREE.PerspectiveCamera(22, 1, .1, 100);
-  camera.position.set(0, 0, 10);
-  const plate = buildPlate('burgundy', renderer.capabilities.getMaxAnisotropy());
-  scene.add(plate.root);
+  // every design is made before the plate shows, so a turn never waits on one (as on the paywall)
+  const plates = await Promise.all(FORGE_FOUR.map((design) => buildPlate(design, renderer)));
   stage.querySelector('.rig').after(canvas);
 
   let w = 1;
   let h = 1;
-  let unitPerPx = 1;
   function resize() {
     w = stage.clientWidth;
     h = stage.clientHeight;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    unitPerPx = 2 * camera.position.z * Math.tan(rad(camera.fov / 2)) / h;
   }
   resize();
 
   let state = null;
-  let spin = 0;
-  let lean = { x: 0, y: 0 };
+  let clock = 0; // seconds the coin has been turning
+  let coin = coinPose(0);
+  const lean = { x: 0, y: 0 };
   let aim = { x: 0, y: 0 };
   function draw() {
     if (!state) return;
-    plate.root.position.set((state.cx - w / 2) * unitPerPx, (h / 2 - state.cy) * unitPerPx, 0);
-    plate.root.scale.setScalar(state.d / 2 * unitPerPx);
-    plate.root.rotation.set(-rad(state.rx) + lean.y * state.free, rad(state.ry) + lean.x * state.free, 0);
-    plate.spinner.rotation.z = rad(state.rz) + spin * state.free;
-    renderer.render(scene, camera);
+    const plate = plates[coin.index % plates.length];
+    place(plate.camera, w, h, state.cx, state.cy, state.view);
+    plate.pose({
+      spin: state.spin + coin.spin * state.free,
+      leanX: coin.leanX + lean.x * state.free,
+      leanY: state.tip + (coin.leanY + lean.y) * state.free,
+    });
+    renderer.render(plate.scene, plate.camera);
   }
 
-  // once it's out of the phone it keeps turning slowly and leans toward the cursor
+  // Out of the phone it turns over like a coin and leans toward the cursor. A turn under way always
+  // finishes, so scrolling back never stops it edge-on.
   let visible = true;
   let raf = 0;
   let last = 0;
-  const alive = () => visible && !document.hidden && !reduceMotion && state && state.free > .02;
+  const turns = () => !reduceMotion && state && (state.free > .999 || coin.turning);
+  const alive = () => visible && !document.hidden && !reduceMotion && state && (state.free > .02 || coin.turning);
   function tick(t) {
     raf = 0;
     const dt = last ? Math.min((t - last) / 1000, .05) : 0;
     last = t;
-    spin -= dt * .18;
+    if (turns()) {
+      clock += dt;
+      coin = coinPose(clock);
+    }
     lean.x += (aim.x - lean.x) * .07;
     lean.y += (aim.y - lean.y) * .07;
     draw();
@@ -222,7 +156,7 @@ export async function createHero(stage, { reduceMotion }) {
   document.addEventListener('visibilitychange', kick);
   stage.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    aim = { x: (e.clientX / w - .5) * .3, y: (e.clientY / h - .5) * .24 };
+    aim = { x: (e.clientX / w - .5) * .4, y: (e.clientY / h - .5) * .3 };
   });
   stage.addEventListener('pointerleave', () => { aim = { x: 0, y: 0 }; });
 
@@ -232,32 +166,27 @@ export async function createHero(stage, { reduceMotion }) {
   };
 }
 
-/* Still plates (Free and Premium): drawn once by a small renderer, copied into 2D canvases,
-   then the renderer lets go of its WebGL context. Each target: { canvas, kind, rx, ry, rz }. */
+/* Still plates (Free and Premium): drawn once each by a small renderer, copied into 2D canvases, then the
+   renderer lets go of its WebGL context. Each target: { canvas, design, pose: { spin, leanX, leanY } }. */
 export async function paintStills(targets) {
-  await Promise.all([document.fonts.ready, markReady]);
   const renderer = makeRenderer(document.createElement('canvas'), { preserveDrawingBuffer: true });
-  const scene = makeScene(renderer);
-  const camera = new THREE.PerspectiveCamera(22, 1, .1, 100);
-  camera.position.set(0, 0, 10);
-  const frame = 2 * camera.position.z * Math.tan(rad(camera.fov / 2)); // visible height at the plate
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  for (const t of targets) {
-    const px = Math.max(1, Math.round(t.canvas.clientWidth * dpr));
-    renderer.setPixelRatio(1);
-    renderer.setSize(px, px, false);
-    const plate = buildPlate(t.kind, renderer.capabilities.getMaxAnisotropy());
-    plate.root.scale.setScalar(frame * .45);
-    plate.root.rotation.set(-rad(t.rx), rad(t.ry), 0);
-    plate.spinner.rotation.z = rad(t.rz);
-    scene.add(plate.root);
-    renderer.render(scene, camera);
-    t.canvas.width = px;
-    t.canvas.height = px;
-    t.canvas.getContext('2d').drawImage(renderer.domElement, 0, 0);
-    scene.remove(plate.root);
-    dispose(plate.root);
+  try {
+    for (const t of targets) {
+      const px = Math.max(1, Math.round(t.canvas.clientWidth * dpr));
+      renderer.setPixelRatio(1);
+      renderer.setSize(px, px, false);
+      const plate = await buildPlate(t.design, renderer);
+      place(plate.camera, px, px, px / 2, px / 2, px);
+      plate.pose(t.pose);
+      renderer.render(plate.scene, plate.camera);
+      t.canvas.width = px;
+      t.canvas.height = px;
+      t.canvas.getContext('2d').drawImage(renderer.domElement, 0, 0);
+      plate.dispose();
+    }
+  } finally {
+    renderer.dispose();
+    renderer.forceContextLoss();
   }
-  renderer.dispose();
-  renderer.forceContextLoss();
 }

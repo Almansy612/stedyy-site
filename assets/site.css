@@ -888,7 +888,8 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--gold); }
 .foot-cols a { font-size: 16px; line-height: 1.2; color: var(--cream); transition: color .2s var(--ease); }
 .foot-cols a:hover { color: var(--gold); }
 .foot-legal { margin-top: 120px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.9; color: rgba(244, 237, 228, .55); }
-.foot-cols a[aria-current="page"] { color: var(--gold); }
+/* the page you're on: gold and heavier, so colour isn't the only sign (R4) */
+.foot-cols a[aria-current="page"] { color: var(--gold); font-weight: 600; }
 
 /* ---------- legal pages: privacy, terms, consumer health data ---------- */
 /* privacy.html and the rest wear the home page's header and footer. A calm forge light over the title, then
@@ -916,7 +917,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--gold); }
 /* the other language, as a small frosted pill */
 .legal-lang { margin-top: 20px; }
 .legal-lang a {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px;
+  display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px;
   border: 1px solid rgba(244, 237, 228, .16);
   background: linear-gradient(rgba(244, 237, 228, .02), rgba(244, 237, 228, .08));
   font-size: 14px; font-weight: 500; letter-spacing: .02em;

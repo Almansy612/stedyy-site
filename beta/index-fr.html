@@ -7,10 +7,11 @@
 <!-- ?joined shows "Tu es sur la liste", ?calm the Reduce Motion version; the form's guard; and the start of the
      live 3D plates once the page has drawn (assets/beta.js) -->
 <script src="../assets/beta.js?v=20261208c"></script>
-<!-- three.js (pinned, as on the home page) draws the live plates; beta3d.js imports it by this name -->
+<!-- three.js 0.170.0 draws the live plates, served from this site as on the home page (no other site sees the
+     visit); beta3d.js imports it by this name -->
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+  "three": "../assets/vendor/three.module.min.js?v=0.170.0"
 } }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

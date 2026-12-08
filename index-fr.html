@@ -48,15 +48,15 @@
      privacy.html and terms.html), so browsers fetch the new files with the new page instead of reusing
      their cached copies for up to 10 minutes (GitHub Pages' max-age) -->
 <link rel="stylesheet" href="assets/site.css?v=20261202">
-<!-- three.js (pinned) draws the 3D weight plate; plate3d.js imports it by these names -->
+<!-- three.js 0.170.0 draws the 3D weight plate. It's served from this site (assets/vendor, MIT, its licence
+     beside it), so no other site sees the visit; plate3d.js imports it by this name -->
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  "three": "./assets/vendor/three.module.min.js?v=0.170.0"
 } }
 </script>
 <!-- start fetching the 3D plate's code early, so it's ready by the time the phone shows -->
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="assets/vendor/three.module.min.js?v=0.170.0">
 <link rel="modulepreload" href="assets/plate3d.js?v=20261202">
 <link rel="modulepreload" href="assets/plate/plate-scene.js?v=20261202">
 </head>

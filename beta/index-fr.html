@@ -5,9 +5,9 @@
 <!-- a browser set to French gets the French page (assets/lang.js); this one always stays French -->
 <script src="../assets/lang.js?v=20261126"></script>
 <!-- ?joined shows "Tu es sur la liste", ?calm the Reduce Motion version; the form's guard; and the start of the
-     live 3D plates and badges once the page has drawn (assets/beta.js) -->
+     live 3D plates once the page has drawn (assets/beta.js) -->
 <script src="../assets/beta.js?v=20261208b"></script>
-<!-- three.js (pinned, as on the home page) draws the live plates and badges; beta3d.js imports it by this name -->
+<!-- three.js (pinned, as on the home page) draws the live plates; beta3d.js imports it by this name -->
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
@@ -67,18 +67,12 @@
 <main class="beta">
   <div class="beta-glow" aria-hidden="true"></div>
 
-  <!-- Every .beta-piece is a place for one of the app's own plates or badges: a still picture of it at first,
+  <!-- Every .beta-piece is a place for one of the app's own plates: a still picture of it at first,
        then the live 3D piece (assets/beta3d.js). They are decoration around the words, never over them. -->
   <section class="beta-card beta-join" aria-labelledby="join-title">
-    <!-- the crest: Hercl between the two legends' badges, Hercules and Thor (Hercl alone on a phone) -->
-    <div class="beta-crest">
-      <span class="beta-piece" data-piece="hercules" aria-hidden="true"></span>
-      <img class="beta-icon" src="../assets/img/app-icon.png?v=20261202" width="64" height="64" alt="">
-      <span class="beta-piece" data-piece="thor" aria-hidden="true"></span>
-    </div>
+    <img class="beta-icon" src="../assets/img/app-icon.png?v=20261202" width="64" height="64" alt="">
     <h1 id="join-title">Accède à Stedy <em>en&nbsp;primeur</em></h1>
-    <!-- .beta-wide: words a phone leaves out, to keep its screen clean (beta.css) -->
-    <p class="beta-lead">Le journal de musculation qui tient le rythme, même quand ta semaine ne le tient pas.<span class="beta-wide"><br>La bêta pour iPhone est gratuite et sur invitation seulement.</span></p>
+    <p class="beta-lead">Le journal de musculation qui tient le rythme, même quand ta semaine ne le tient pas.</p>
     <!-- beside the five lines on a wide screen, the plates those two roads end in: Nemean Gold and World Serpent -->
     <div class="beta-lines">
     <span class="beta-piece" data-piece="nemean-gold" aria-hidden="true"></span>
@@ -101,7 +95,6 @@
       </div>
       <p class="beta-note" role="status"></p>
     </form>
-    <p class="beta-under">Les invitations partent chaque jour, et les testeurs ont Premium gratuitement pendant la bêta.</p>
     <!-- the Founding Crew's collectibles (D-172), in a spot of their own near the form, in the app's own words
          ("l’équipage fondateur", "la plaque Argo", "la couverture de passeport Argo") -->
     <div class="beta-crew">

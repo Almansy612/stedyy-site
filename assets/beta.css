@@ -1,9 +1,9 @@
 /* The beta waitlist: stedyy.com/beta (beta/index.html, its French twin beta/index-fr.html), D-180. One focused
-   screen in the site's Forge look (D-168): Hercl between the two legends' badges, a Georgia heading with its gold
-   word, the five lines with the two roads' plates beside them, the email box and the cream button, the Founding
-   Crew's collectibles with the Argo plate, the small print. The badges and plates are the app's own, live in 3D
-   (assets/beta3d.js) over still pictures of them. Loaded after site.css, which gives the fonts, colours, header
-   and .btn; a file of its own, so the seven pages that don't use it keep their cached site.css.
+   screen in the site's Forge look (D-168), kept clean (few words, his call): Hercl, a Georgia heading with its
+   gold word and one line under it, the five lines with the two roads' plates beside them, the email box and the
+   cream button, the Founding Crew's collectibles with the Argo plate, the small print. The plates are the app's
+   own, live in 3D (assets/beta3d.js) over still pictures of them. Loaded after site.css, which gives the fonts,
+   colours, header and .btn; a file of its own, so the seven pages that don't use it keep their cached site.css.
    beta.js sets two classes on <html> before the page draws: "joined" (?joined, where Kit sends people after they
    sign up) shows "You're on the list"; "calm" (?calm) previews the Reduce Motion version. */
 
@@ -33,24 +33,11 @@
   mask-image: linear-gradient(#000 40%, transparent);
 }
 
-/* the heading and the five lines may run to 760 px; the form, the line under it and the collectibles 680 px, the
+/* the heading and the five lines may run to 760 px; the form and the collectibles 680 px, the
    small print 540. At 760 px four of the English lines keep to one line; the roads line and most French ones wrap
    to two, balanced */
 .beta-card { display: flex; flex-direction: column; align-items: center; max-width: 760px; margin: 0 auto; text-align: center; }
-/* the crest: Hercl between the two legends' badges, which take whatever room the row leaves them */
-.beta-crest { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
-.beta-crest .beta-piece { flex: 1 1 0; max-width: 150px; aspect-ratio: 5 / 2; }
-.beta-icon { flex: none; width: 64px; height: 64px; filter: drop-shadow(0 12px 32px rgba(var(--glow), .35)); }
-@media (min-width: 640px) {
-  .beta-crest { gap: 20px; }
-  .beta-crest .beta-piece { max-width: 210px; }
-  .beta-icon { width: 76px; height: 76px; }
-}
-@media (min-width: 1024px) {
-  .beta-crest { gap: 24px; }
-  .beta-crest .beta-piece { max-width: 250px; }
-  .beta-icon { width: 88px; height: 88px; }
-}
+.beta-icon { width: 64px; height: 64px; filter: drop-shadow(0 12px 32px rgba(var(--glow), .35)); }
 .beta-card h1 {
   margin-top: 20px; font-family: var(--serif); font-weight: 400; text-wrap: balance;
   font-size: 44px; line-height: 1.06; letter-spacing: -.02em;
@@ -113,8 +100,6 @@
 /* the form's own note (only while the form isn't wired to Kit yet); announced by VoiceOver as it appears */
 .beta-note:not(:empty) { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--gold-light); }
 
-.beta-under { margin-top: 16px; max-width: 680px; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
-
 /* the Founding Crew's collectibles: their own spot near the form, in the Argo plate's platinum, with the Argo
    plate itself beside the words (a .beta-piece, below) */
 .beta-crew {
@@ -126,12 +111,10 @@
 .beta-crew p { font-size: 15px; line-height: 22px; color: rgba(244, 237, 228, .88); text-wrap: pretty; }
 .beta-crew strong { font-weight: 600; color: #F1F4F7; }
 .beta-crew .beta-piece { width: 84px; aspect-ratio: 1; }
-/* on a narrow phone, where most people come from X, the screen stays clean: Hercl alone above the heading (no
-   badges beside it), no second line under the heading (.beta-wide) and no line under the form; less room above
-   the icon, and the lines and the collectibles a size down, so the email box comes up sooner */
+/* on a narrow phone, where most people come from X: less room above the icon, and the lines and the collectibles a
+   size down, so the email box comes up sooner */
 @media (max-width: 479px) {
   .beta { padding-top: 84px; }
-  .beta-crest .beta-piece, .beta-wide, .beta-under { display: none; }
   .beta-icon { width: 56px; height: 56px; }
   .beta-list li { gap: 10px; padding: 10px 0; font-size: 15px; line-height: 21px; }
   .beta-crew { gap: 12px; padding: 12px 14px; }
@@ -155,19 +138,16 @@
 .beta-done h1:focus { outline: none; } /* focused on arrival so VoiceOver starts here; it isn't a control */
 .beta-done .btn { margin-top: 28px; }
 
-/* ---------- the app's own plates and badges around the words ----------
-   Each .beta-piece is a place for one of them, sized like the thing itself (a badge's 5 by 2 pill, a plate's
-   disc). Its picture, and the live 3D piece that replaces it (assets/beta3d.js), fill a square view 1.2 times
-   as wide, centred on the place, which leaves room for the edge of a piece as it turns: the same number as
-   VIEW in beta3d.js. */
+/* ---------- the app's own plates around the words ----------
+   Each .beta-piece is a place for one of them, as wide as the plate. Its picture, and the live 3D plate that
+   replaces it (assets/beta3d.js), fill a square view 1.2 times as wide, centred on the place, which leaves room
+   for the edge of a plate as it turns: the same number as VIEW in beta3d.js. */
 .beta-piece { position: relative; display: block; flex: none; pointer-events: none; }
 .beta-piece::before {
   content: ""; position: absolute; left: -10%; top: 50%; width: 120%; aspect-ratio: 1; transform: translateY(-50%);
   background: center / 100% 100% no-repeat;
 }
 /* the stills: each piece at rest, made by still() in beta3d.js. A browser fetches only those whose places show */
-[data-piece="hercules"]::before { background-image: url("img/beta/hercules.webp?v=20261208b"); }
-[data-piece="thor"]::before { background-image: url("img/beta/thor.webp?v=20261208b"); }
 [data-piece="nemean-gold"]::before { background-image: url("img/beta/nemean-gold.webp?v=20261208b"); }
 [data-piece="world-serpent"]::before { background-image: url("img/beta/world-serpent.webp?v=20261208b"); }
 [data-piece="argo"]::before { background-image: url("img/beta/argo.webp?v=20261208b"); }

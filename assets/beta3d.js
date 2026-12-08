@@ -1,13 +1,11 @@
-/* The waitlist page's live pieces (stedyy.com/beta, D-180): the app's own plates and badges in 3D around the
-   words. Plates are the app's plate (assets/plate/, as on the home page) in three more of its designs; badges
-   are the app's pill badges on their brass body (assets/badge/badge-scene.js). Each piece has a place on the
-   page, an empty square (.beta-piece) that shows a still picture of it from the first moment. beta.js loads
-   this file once the page has drawn, unless Reduce Motion or Data Saver is on; then the stills stay.
+/* The waitlist page's live pieces (stedyy.com/beta, D-180): the app's own plates in 3D around the words, the
+   site's plate (assets/plate/, as on the home page) in three more of the app's designs. Each piece has a place
+   on the page, an empty square (.beta-piece) that shows a still picture of it from the first moment. beta.js
+   loads this file once the page has drawn, unless Reduce Motion or Data Saver is on; then the stills stay.
    One canvas lies over the whole page area and every piece is drawn into it at its square, so there is one
    WebGL context however many pieces show. It is still while nothing is near the screen or the tab is hidden. */
 import * as THREE from 'three';
 import { createPlateScene } from './plate/plate-scene.js?v=20261202';
-import { BADGE_REST, createBadgeScene } from './badge/badge-scene.js?v=20261208b';
 
 const V = '?v=20261208b';
 // A piece's square view is this many times as wide as its place on the page (.beta-piece::before in beta.css).
@@ -28,13 +26,6 @@ const PLATES = {
 // At the app's rest a plate turns its face to the left (REST.y is -14°), toward the words from the right side of
 // the page. The plate on the left side turns the other way by this much, so both face the words.
 const TURN_IN = { 'nemean-gold': THREE.MathUtils.degToRad(28) };
-
-// The two legends' badges (special-hercules and special-thor in the app's badge-artwork.ts). Each turns its
-// face toward the middle of the page: Hercules sits on the left, Thor on the right.
-const BADGES = {
-  hercules: { art: 'special-hercules', yaw: BADGE_REST.yaw },
-  thor: { art: 'special-thor', yaw: -BADGE_REST.yaw },
-};
 
 const TURN = Math.PI * 2;
 // Calm: a piece sways a few degrees over about ten seconds and drifts a few pixels, never more.
@@ -71,29 +62,12 @@ async function plate(name, renderer, seed) {
   const turn = TURN_IN[name] ?? 0;
   return {
     ...scene,
-    studio: scene.scene.environment,
     move(t, lean, life) {
       scene.pose({
         // the paywall's sway (paywall-motion.ts), as if it hung on a peg
         spin: life * 0.07 * Math.sin(TURN * t / 9 + seed),
         leanX: turn + life * 0.06 * Math.sin(TURN * t / 11.5 + seed * 2) + lean.x,
         leanY: life * 0.05 * Math.sin(TURN * t / 6.5 + seed * 3) + lean.y,
-      });
-    },
-  };
-}
-
-async function badge(name, renderer, seed, studio) {
-  const { art, yaw } = BADGES[name];
-  const scene = createBadgeScene({ art: texture(await image(`img/badges/${art}.webp`), renderer, true), studio, light: LIGHT.light });
-  const degrees = THREE.MathUtils.radToDeg;
-  return {
-    ...scene,
-    move(t, lean, life) {
-      scene.pose({
-        pitch: BADGE_REST.pitch + life * 2.5 * Math.sin(TURN * t / 8.3 + seed) - degrees(lean.y),
-        yaw: yaw + life * 5 * Math.sin(TURN * t / 11 + seed * 2) + degrees(lean.x),
-        roll: life * 0.8 * Math.sin(TURN * t / 13 + seed * 3),
       });
     },
   };
@@ -111,15 +85,14 @@ function place(camera, w, h, cx, cy, view) {
 // one piece alone at rest, as the live one stands before it sways, `size` px square on a clear background, as a
 // PNG data URL. To make them again, on the page with ?calm (so the live pieces don't start), in the console:
 //   (await import('/assets/beta3d.js?v=…')).still('argo', 1200)
-// then scale each down to its file (600 px for the badges and road plates, 320 for the Argo) and save as WebP.
+// then scale each down to its file (600 px for the road plates, 320 for the Argo) and save as WebP.
 export async function still(name, size) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(1);
   renderer.setSize(size, size, false);
-  const studio = createPlateScene({ ...LIGHT, ...PLATES.argo }, new THREE.Texture()).scene.environment;
-  const piece = name in PLATES ? await plate(name, renderer, 0) : await badge(name, renderer, 0, studio);
+  const piece = await plate(name, renderer, 0);
   piece.move(0, { x: 0, y: 0 }, 0);
   piece.camera.aspect = 1;
   piece.camera.updateProjectionMatrix();
@@ -141,12 +114,10 @@ export async function start() {
   renderer.autoClear = false;
 
   // Only the pieces whose places show on this screen are built (a place hidden by the layout has no size); one
-  // that gets a place later, when a phone turns sideways or a window grows, is built then. Plates come first:
-  // the badges' brass mirrors the same studio as the plates. Each piece gets its own slow rhythm.
+  // that gets a place later, when a window grows past 1200 px, is built then. Each gets its own slow rhythm.
   const places = [...stage.querySelectorAll('.beta-piece')];
   const pieces = [];
   const started = new Set();
-  let studio = null;
   let seed = 0;
   // Only pieces within a screen of the window are drawn (the watcher below says which).
   const watcher = new IntersectionObserver((entries) => {
@@ -160,11 +131,7 @@ export async function start() {
     const fresh = places.filter((el) => el.offsetWidth > 0 && !started.has(el));
     if (!fresh.length) return false;
     for (const el of fresh) started.add(el);
-    const of = (table) => fresh.filter((el) => el.dataset.piece in table);
-    const made = await Promise.all(of(PLATES).map(async (el) => ({ el, ...(await plate(el.dataset.piece, renderer, (seed += 1.7))) })));
-    // without a plate on screen, a bare one lends its studio
-    studio ??= made[0]?.studio ?? createPlateScene({ ...LIGHT, ...PLATES.argo }, new THREE.Texture()).scene.environment;
-    made.push(...await Promise.all(of(BADGES).map(async (el) => ({ el, ...(await badge(el.dataset.piece, renderer, (seed += 1.3), studio)) }))));
+    const made = await Promise.all(fresh.map(async (el) => ({ el, ...(await plate(el.dataset.piece, renderer, (seed += 1.7))) })));
     // shaders are built off the main thread where the browser can, so the page never stalls on them; elsewhere
     // they are built at the first frame
     if (renderer.extensions.has('KHR_parallel_shader_compile')) {

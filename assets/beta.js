@@ -10,7 +10,7 @@
   if (params.has('joined')) root.classList.add('joined');
   if (params.has('calm')) root.classList.add('calm');
 
-  // The plates and badges around the words are still pictures at first. Once the page has drawn, the live 3D
+  // The plates around the words are still pictures at first. Once the page has drawn, the live 3D
   // ones (beta3d.js, which brings three.js) take their place, but only where they will run and are wanted: not
   // with Reduce Motion or ?calm, nor with Data Saver, nor without WebGL 2. There, and if anything fails, the
   // pictures stay. "You're on the list" shows no pieces, so it loads none.

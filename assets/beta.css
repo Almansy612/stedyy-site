@@ -1,7 +1,9 @@
 /* The beta waitlist: stedyy.com/beta (beta/index.html, its French twin beta/index-fr.html), D-180. One focused
-   screen in the site's Forge look (D-168): Hercl, a Georgia heading with its gold word, the five lines, the email
-   box and the cream button, the Founding Crew's collectibles, the small print. Loaded after site.css, which gives the fonts, colours, header and
-   .btn; a file of its own, so the seven pages that don't use it keep their cached site.css.
+   screen in the site's Forge look (D-168): Hercl between the two legends' badges, a Georgia heading with its gold
+   word, the five lines with the two roads' plates beside them, the email box and the cream button, the Founding
+   Crew's collectibles with the Argo plate, the small print. The badges and plates are the app's own, live in 3D
+   (assets/beta3d.js) over still pictures of them. Loaded after site.css, which gives the fonts, colours, header
+   and .btn; a file of its own, so the seven pages that don't use it keep their cached site.css.
    beta.js sets two classes on <html> before the page draws: "joined" (?joined, where Kit sends people after they
    sign up) shows "You're on the list"; "calm" (?calm) previews the Reduce Motion version. */
 
@@ -35,7 +37,20 @@
    small print 540. At 760 px four of the English lines keep to one line; the roads line and most French ones wrap
    to two, balanced */
 .beta-card { display: flex; flex-direction: column; align-items: center; max-width: 760px; margin: 0 auto; text-align: center; }
-.beta-icon { width: 64px; height: 64px; filter: drop-shadow(0 12px 32px rgba(var(--glow), .35)); }
+/* the crest: Hercl between the two legends' badges, which take whatever room the row leaves them */
+.beta-crest { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.beta-crest .beta-piece { flex: 1 1 0; max-width: 150px; aspect-ratio: 5 / 2; }
+.beta-icon { flex: none; width: 64px; height: 64px; filter: drop-shadow(0 12px 32px rgba(var(--glow), .35)); }
+@media (min-width: 640px) {
+  .beta-crest { gap: 20px; }
+  .beta-crest .beta-piece { max-width: 210px; }
+  .beta-icon { width: 76px; height: 76px; }
+}
+@media (min-width: 1024px) {
+  .beta-crest { gap: 24px; }
+  .beta-crest .beta-piece { max-width: 250px; }
+  .beta-icon { width: 88px; height: 88px; }
+}
 .beta-card h1 {
   margin-top: 20px; font-family: var(--serif); font-weight: 400; text-wrap: balance;
   font-size: 44px; line-height: 1.06; letter-spacing: -.02em;
@@ -48,8 +63,20 @@
 @media (min-width: 1024px) { .beta-lead { font-size: 18px; line-height: 28px; } }
 
 /* the five lines: one frosted card (the legal pages' In short), a gold symbol on each */
+.beta-lines { position: relative; width: 100%; max-width: 760px; margin-top: 24px; }
+/* the two roads' legend plates stand beside the lines where the screen has the room for them: Nemean Gold on
+   the left, World Serpent on the right, each as big as its margin allows */
+.beta-lines .beta-piece { display: none; }
+@media (min-width: 1200px) {
+  .beta-lines .beta-piece {
+    display: block; position: absolute; top: 50%; transform: translateY(-50%); aspect-ratio: 1;
+    width: clamp(150px, calc((100vw - 760px) / 2 - 76px), 250px);
+  }
+  .beta-lines [data-piece="nemean-gold"] { right: calc(100% + 44px); }
+  .beta-lines [data-piece="world-serpent"] { left: calc(100% + 44px); }
+}
 .beta-list {
-  width: 100%; max-width: 760px; margin-top: 24px; padding: 4px 16px; border-radius: 24px; text-align: left;
+  width: 100%; padding: 4px 16px; border-radius: 24px; text-align: left;
   background: linear-gradient(rgba(244, 237, 228, .09), rgba(244, 237, 228, .03));
   box-shadow: inset 0 0 0 1px rgba(244, 237, 228, .08);
 }
@@ -88,8 +115,8 @@
 
 .beta-under { margin-top: 16px; max-width: 680px; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
 
-/* the Founding Crew's collectibles: their own spot near the form, in the Argo plate's platinum, with the plate
-   drawn beside the words (its rim, a groove and the hole in the middle) */
+/* the Founding Crew's collectibles: their own spot near the form, in the Argo plate's platinum, with the Argo
+   plate itself beside the words (a .beta-piece, below) */
 .beta-crew {
   display: flex; align-items: center; gap: 14px; width: 100%; max-width: 680px; margin-top: 16px; padding: 12px 16px;
   border-radius: 20px; text-align: left;
@@ -98,23 +125,17 @@
 }
 .beta-crew p { font-size: 15px; line-height: 22px; color: rgba(244, 237, 228, .88); text-wrap: pretty; }
 .beta-crew strong { font-weight: 600; color: #F1F4F7; }
-.beta-plate {
-  flex: none; width: 40px; height: 40px; border-radius: 50%;
-  background:
-    radial-gradient(circle closest-side, #0c0b0b 0 22%, transparent 23%),
-    radial-gradient(circle closest-side, transparent 0 68%, rgba(30, 34, 40, .4) 69% 74%, transparent 75%),
-    conic-gradient(from 210deg, #f7f9fb, #a7b0ba, #eef2f5, #8d97a2, #e1e6eb, #f7f9fb);
-  box-shadow: 0 6px 18px rgba(200, 212, 226, .2), inset 0 0 0 1px rgba(255, 255, 255, .4);
-}
-/* on a narrow phone, where most people come from X: less room above the icon, and the lines and the collectibles a
-   size down, so the email box comes up sooner */
+.beta-crew .beta-piece { width: 84px; aspect-ratio: 1; }
+/* on a narrow phone, where most people come from X, the screen stays clean: Hercl alone above the heading (no
+   badges beside it), no second line under the heading (.beta-wide) and no line under the form; less room above
+   the icon, and the lines and the collectibles a size down, so the email box comes up sooner */
 @media (max-width: 479px) {
   .beta { padding-top: 84px; }
+  .beta-crest .beta-piece, .beta-wide, .beta-under { display: none; }
   .beta-icon { width: 56px; height: 56px; }
   .beta-list li { gap: 10px; padding: 10px 0; font-size: 15px; line-height: 21px; }
   .beta-crew { gap: 12px; padding: 12px 14px; }
   .beta-crew p { font-size: 14px; line-height: 20px; }
-  .beta-plate { width: 32px; height: 32px; }
 }
 /* the small print Canada's anti-spam law asks for where the email is given: what's sent, who sends it, a mailing
    address, a contact, and that people can stop */
@@ -133,6 +154,27 @@
 .beta-done .icon-orb svg { width: 30px; height: 30px; }
 .beta-done h1:focus { outline: none; } /* focused on arrival so VoiceOver starts here; it isn't a control */
 .beta-done .btn { margin-top: 28px; }
+
+/* ---------- the app's own plates and badges around the words ----------
+   Each .beta-piece is a place for one of them, sized like the thing itself (a badge's 5 by 2 pill, a plate's
+   disc). Its picture, and the live 3D piece that replaces it (assets/beta3d.js), fill a square view 1.2 times
+   as wide, centred on the place, which leaves room for the edge of a piece as it turns: the same number as
+   VIEW in beta3d.js. */
+.beta-piece { position: relative; display: block; flex: none; pointer-events: none; }
+.beta-piece::before {
+  content: ""; position: absolute; left: -10%; top: 50%; width: 120%; aspect-ratio: 1; transform: translateY(-50%);
+  background: center / 100% 100% no-repeat;
+}
+/* the stills: each piece at rest, made by still() in beta3d.js. A browser fetches only those whose places show */
+[data-piece="hercules"]::before { background-image: url("img/beta/hercules.webp?v=20261208b"); }
+[data-piece="thor"]::before { background-image: url("img/beta/thor.webp?v=20261208b"); }
+[data-piece="nemean-gold"]::before { background-image: url("img/beta/nemean-gold.webp?v=20261208b"); }
+[data-piece="world-serpent"]::before { background-image: url("img/beta/world-serpent.webp?v=20261208b"); }
+[data-piece="argo"]::before { background-image: url("img/beta/argo.webp?v=20261208b"); }
+/* one canvas over the page area draws every live piece. It fades in over the stills, then they go */
+.beta-gl { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease); }
+.is-live .beta-gl { opacity: 1; }
+.beta-piece.is-drawn::before { visibility: hidden; }
 
 .beta-foot {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; padding: 24px var(--gutter) 40px;

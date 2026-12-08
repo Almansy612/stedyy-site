@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <!-- a browser set to French gets the French page, beta/index-fr.html (assets/lang.js) -->
 <script src="../assets/lang.js?v=20261126"></script>
-<!-- ?joined shows "You're on the list", ?calm the Reduce Motion version; the form's guard (assets/beta.js) -->
-<script src="../assets/beta.js?v=20261208"></script>
+<!-- ?joined shows "You're on the list", ?calm the Reduce Motion version; the form's guard; and the start of the
+     live 3D plates and badges once the page has drawn (assets/beta.js) -->
+<script src="../assets/beta.js?v=20261208b"></script>
+<!-- three.js (pinned, as on the home page) draws the live plates and badges; beta3d.js imports it by this name -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+} }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Get early access to Stedy</title>
 <meta name="description" content="The gym tracker that keeps up when your week doesn't. The iPhone beta is free and invite only.">
@@ -32,7 +39,7 @@
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- the site's styles, then this page's own; ?v= is the release, as in index.html -->
 <link rel="stylesheet" href="../assets/site.css?v=20261202">
-<link rel="stylesheet" href="../assets/beta.css?v=20261208">
+<link rel="stylesheet" href="../assets/beta.css?v=20261208b">
 </head>
 <body class="beta-page">
 
@@ -60,10 +67,22 @@
 <main class="beta">
   <div class="beta-glow" aria-hidden="true"></div>
 
+  <!-- Every .beta-piece is a place for one of the app's own plates or badges: a still picture of it at first,
+       then the live 3D piece (assets/beta3d.js). They are decoration around the words, never over them. -->
   <section class="beta-card beta-join" aria-labelledby="join-title">
-    <img class="beta-icon" src="../assets/img/app-icon.png?v=20261202" width="64" height="64" alt="">
+    <!-- the crest: Hercl between the two legends' badges, Hercules and Thor -->
+    <div class="beta-crest">
+      <span class="beta-piece" data-piece="hercules" aria-hidden="true"></span>
+      <img class="beta-icon" src="../assets/img/app-icon.png?v=20261202" width="64" height="64" alt="">
+      <span class="beta-piece" data-piece="thor" aria-hidden="true"></span>
+    </div>
     <h1 id="join-title">Get <em>early&nbsp;access</em> to Stedy</h1>
-    <p class="beta-lead">The gym tracker that keeps up when your week doesn't.<br>The iPhone beta is free and invite only.</p>
+    <!-- .beta-wide: words a phone leaves out, to keep its screen clean (beta.css) -->
+    <p class="beta-lead">The gym tracker that keeps up when your week doesn't.<span class="beta-wide"><br>The iPhone beta is free and invite only.</span></p>
+    <!-- beside the five lines on a wide screen, the plates those two roads end in: Nemean Gold and World Serpent -->
+    <div class="beta-lines">
+    <span class="beta-piece" data-piece="nemean-gold" aria-hidden="true"></span>
+    <span class="beta-piece" data-piece="world-serpent" aria-hidden="true"></span>
     <ul class="beta-list">
       <li><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>Life got in the way? Stedy refits your week around the days you can still train.</span></li>
       <li><svg aria-hidden="true"><use href="#i-dumbbell"/></svg><span>Walk into the gym knowing your next weight, worked out from your own lifts.</span></li>
@@ -71,6 +90,7 @@
       <li><svg aria-hidden="true"><use href="#i-road"/></svg><span>Conquer the Roads of Hercules and Thor to unlock exclusive badges and plates for your collection.</span></li>
       <li><svg aria-hidden="true"><use href="#i-share"/></svg><span>Share your best lifts, with a heat map that lights up every muscle you worked.</span></li>
     </ul>
+    </div>
     <!-- KIT: the action is a placeholder. Put in the address from Kit's form HTML (its <form action="…">); the email
          box keeps name="email_address". In Kit, the form redirects to https://stedyy.com/beta/?joined -->
     <form class="beta-form" action="https://app.kit.com/forms/KIT_FORM_ID/subscriptions" method="post" data-not-ready="Sign-ups aren't open yet. Try again soon.">
@@ -85,12 +105,13 @@
     <!-- the Founding Crew's collectibles (D-172), in a spot of their own near the form: the app makes a tester founding
          crew the first time a TestFlight build opens, and App Store builds never do -->
     <div class="beta-crew">
-      <span class="beta-plate" aria-hidden="true"></span>
+      <span class="beta-piece" data-piece="argo" aria-hidden="true"></span>
       <p>Join before launch to get the <strong>Founding Crew collectibles</strong>: a platinum Argo plate and passport cover. Once Stedy launches, no one else can get them.</p>
     </div>
-    <!-- the small print Canada's anti-spam law (CASL) asks for where the email is given; [mailing address] is
-         Abdallah's to fill in -->
-    <p class="beta-fine">Your invite comes from Apple's TestFlight, so Apple gets your email for it. We'll also email you when Stedy launches, and now and then with news about it. From Abdallah Almansy, [mailing address], <a href="mailto:support@stedyy.com">support@stedyy.com</a>. Unsubscribe anytime.</p>
+    <!-- only the small print Canada's anti-spam law (CASL) asks for where the email is given: what we'll send, who
+         sends it, a mailing address, a contact, and that people can stop. That Apple gets the email for the TestFlight
+         invite is in the privacy policy (Beta waitlist). [mailing address] is Abdallah's to fill in -->
+    <p class="beta-fine">We'll email you when Stedy launches, and now and then with news about it. From Abdallah Almansy, [mailing address], <a href="mailto:support@stedyy.com">support@stedyy.com</a>. Unsubscribe anytime.</p>
   </section>
 
   <section class="beta-card beta-done" aria-labelledby="done-title">
@@ -102,7 +123,7 @@
 </main>
 
 <footer class="beta-foot">
-  <p>© 2026 Stedy. Made by Abdallah Almansy.</p>
+  <p>© 2026 Stedy.</p>
   <p><a href="../privacy.html">Privacy Policy</a>&nbsp;· <a href="../terms.html">Terms of Use</a></p>
 </footer>
 </body>

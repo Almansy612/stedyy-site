@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <!-- a browser set to French gets the French page (assets/lang.js); this one always stays French -->
 <script src="../assets/lang.js?v=20261126"></script>
-<!-- ?joined shows "Tu es sur la liste", ?calm the Reduce Motion version; the form's guard (assets/beta.js) -->
-<script src="../assets/beta.js?v=20261208"></script>
+<!-- ?joined shows "Tu es sur la liste", ?calm the Reduce Motion version; the form's guard; and the start of the
+     live 3D plates and badges once the page has drawn (assets/beta.js) -->
+<script src="../assets/beta.js?v=20261208b"></script>
+<!-- three.js (pinned, as on the home page) draws the live plates and badges; beta3d.js imports it by this name -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+} }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Accède à Stedy en primeur</title>
 <meta name="description" content="Le journal de musculation qui tient le rythme, même quand ta semaine ne le tient pas. La bêta pour iPhone est gratuite et sur invitation seulement.">
@@ -32,7 +39,7 @@
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- the site's styles, then this page's own; ?v= is the release, as in index.html -->
 <link rel="stylesheet" href="../assets/site.css?v=20261202">
-<link rel="stylesheet" href="../assets/beta.css?v=20261208">
+<link rel="stylesheet" href="../assets/beta.css?v=20261208b">
 </head>
 <body class="beta-page">
 
@@ -60,10 +67,22 @@
 <main class="beta">
   <div class="beta-glow" aria-hidden="true"></div>
 
+  <!-- Every .beta-piece is a place for one of the app's own plates or badges: a still picture of it at first,
+       then the live 3D piece (assets/beta3d.js). They are decoration around the words, never over them. -->
   <section class="beta-card beta-join" aria-labelledby="join-title">
-    <img class="beta-icon" src="../assets/img/app-icon.png?v=20261202" width="64" height="64" alt="">
+    <!-- the crest: Hercl between the two legends' badges, Hercules and Thor (Hercl alone on a phone) -->
+    <div class="beta-crest">
+      <span class="beta-piece" data-piece="hercules" aria-hidden="true"></span>
+      <img class="beta-icon" src="../assets/img/app-icon.png?v=20261202" width="64" height="64" alt="">
+      <span class="beta-piece" data-piece="thor" aria-hidden="true"></span>
+    </div>
     <h1 id="join-title">Accède à Stedy <em>en&nbsp;primeur</em></h1>
-    <p class="beta-lead">Le journal de musculation qui tient le rythme, même quand ta semaine ne le tient pas.<br>La bêta pour iPhone est gratuite et sur invitation seulement.</p>
+    <!-- .beta-wide: words a phone leaves out, to keep its screen clean (beta.css) -->
+    <p class="beta-lead">Le journal de musculation qui tient le rythme, même quand ta semaine ne le tient pas.<span class="beta-wide"><br>La bêta pour iPhone est gratuite et sur invitation seulement.</span></p>
+    <!-- beside the five lines on a wide screen, the plates those two roads end in: Nemean Gold and World Serpent -->
+    <div class="beta-lines">
+    <span class="beta-piece" data-piece="nemean-gold" aria-hidden="true"></span>
+    <span class="beta-piece" data-piece="world-serpent" aria-hidden="true"></span>
     <ul class="beta-list">
       <li><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>La vie s’en est mêlée? Stedy réajuste ta semaine autour des jours où tu peux encore t’entraîner.</span></li>
       <li><svg aria-hidden="true"><use href="#i-dumbbell"/></svg><span>Arrive au gym en connaissant déjà ta prochaine charge, calculée à partir de tes propres séances.</span></li>
@@ -71,6 +90,7 @@
       <li><svg aria-hidden="true"><use href="#i-road"/></svg><span>Conquiers les routes d’Hercule et de Thor et débloque des badges et des plaques exclusifs pour ta collection.</span></li>
       <li><svg aria-hidden="true"><use href="#i-share"/></svg><span>Partage tes meilleures marques, avec une carte des muscles qui s’illumine partout où tu as travaillé.</span></li>
     </ul>
+    </div>
     <!-- KIT: the action is a placeholder. Put in the address from Kit's form HTML (its <form action="…">); the email
          box keeps name="email_address". A French form in Kit redirects to https://stedyy.com/beta/index-fr.html?joined -->
     <form class="beta-form" action="https://app.kit.com/forms/KIT_FORM_ID/subscriptions" method="post" data-not-ready="Les inscriptions ne sont pas encore ouvertes. Réessaie bientôt.">
@@ -85,12 +105,13 @@
     <!-- the Founding Crew's collectibles (D-172), in a spot of their own near the form, in the app's own words
          ("l’équipage fondateur", "la plaque Argo", "la couverture de passeport Argo") -->
     <div class="beta-crew">
-      <span class="beta-plate" aria-hidden="true"></span>
+      <span class="beta-piece" data-piece="argo" aria-hidden="true"></span>
       <p>Inscris-toi avant le lancement pour obtenir les <strong>objets de collection de l’équipage fondateur</strong>&nbsp;: une plaque Argo en platine et une couverture de passeport Argo. Une fois Stedy lancé, personne d’autre ne pourra les obtenir.</p>
     </div>
-    <!-- the small print Canada's anti-spam law (CASL) asks for where the email is given; [mailing address] is
-         Abdallah's to fill in, the same placeholder as on the English page -->
-    <p class="beta-fine">Ton invitation arrive par TestFlight, l’app d’Apple, alors Apple reçoit ton courriel pour te l’envoyer. Nous t’écrirons aussi au lancement de Stedy, et de temps en temps pour te donner de ses nouvelles. De la part d’Abdallah Almansy, [mailing address], <a href="mailto:support@stedyy.com">support@stedyy.com</a>. Désabonne-toi en tout temps.</p>
+    <!-- only the small print Canada's anti-spam law (CASL) asks for where the email is given, as on the English page;
+         that Apple gets the email for the TestFlight invite is in the privacy policy. [mailing address] is Abdallah's
+         to fill in, the same placeholder as on the English page -->
+    <p class="beta-fine">Nous t’écrirons au lancement de Stedy, et de temps en temps pour te donner de ses nouvelles. De la part d’Abdallah Almansy, [mailing address], <a href="mailto:support@stedyy.com">support@stedyy.com</a>. Désabonne-toi en tout temps.</p>
   </section>
 
   <section class="beta-card beta-done" aria-labelledby="done-title">
@@ -102,7 +123,7 @@
 </main>
 
 <footer class="beta-foot">
-  <p>© 2026 Stedy. Créé par Abdallah Almansy.</p>
+  <p>© 2026 Stedy.</p>
   <p><a href="../privacy-fr.html">Politique de confidentialité</a>&nbsp;· <a href="../terms-fr.html">Conditions d’utilisation</a></p>
 </footer>
 </body>

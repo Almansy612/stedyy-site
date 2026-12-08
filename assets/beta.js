@@ -1,8 +1,7 @@
 // The beta waitlist (beta/index.html and beta/index-fr.html, D-180). Runs in the <head>, before the page draws:
 // - ?joined, where Kit sends people after they sign up, shows "You're on the list" instead of the form;
 // - ?calm previews the Reduce Motion version, as on the home page.
-// The form posts straight to Kit, with no Kit script on the page. Until Kit's form id replaces KIT_FORM_ID in the
-// form's address, sending stops at a note on the page instead of opening a broken one.
+// The form posts straight to Kit (Abdallah's form 10301983), with no Kit script on the page.
 (function () {
   var root = document.documentElement;
   var here = document.currentScript.src; // this file's address, to find beta3d.js beside it
@@ -37,15 +36,9 @@
 
     var form = document.querySelector('.beta-form');
     var button = form.querySelector('button[type="submit"]');
-    var note = form.querySelector('.beta-note');
 
     // The browser has already checked the address (type="email", required) when this runs.
-    form.addEventListener('submit', function (event) {
-      if (form.getAttribute('action').indexOf('KIT_FORM_ID') !== -1) {
-        event.preventDefault();
-        note.textContent = form.getAttribute('data-not-ready');
-        return;
-      }
+    form.addEventListener('submit', function () {
       button.disabled = true; // a second tap while Kit answers doesn't sign up twice
     });
 

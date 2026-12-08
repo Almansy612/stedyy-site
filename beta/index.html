@@ -6,7 +6,7 @@
 <script src="../assets/lang.js?v=20261126"></script>
 <!-- ?joined shows "You're on the list", ?calm the Reduce Motion version; the form's guard; and the start of the
      live 3D plates once the page has drawn (assets/beta.js) -->
-<script src="../assets/beta.js?v=20261208b"></script>
+<script src="../assets/beta.js?v=20261208c"></script>
 <!-- three.js (pinned, as on the home page) draws the live plates; beta3d.js imports it by this name -->
 <script type="importmap">
 { "imports": {
@@ -39,7 +39,7 @@
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- the site's styles, then this page's own; ?v= is the release, as in index.html -->
 <link rel="stylesheet" href="../assets/site.css?v=20261202">
-<link rel="stylesheet" href="../assets/beta.css?v=20261208b">
+<link rel="stylesheet" href="../assets/beta.css?v=20261208c">
 </head>
 <body class="beta-page">
 
@@ -85,15 +85,15 @@
       <li><svg aria-hidden="true"><use href="#i-share"/></svg><span>Share your best lifts, with a heat map that lights up every muscle you worked.</span></li>
     </ul>
     </div>
-    <!-- KIT: the action is a placeholder. Put in the address from Kit's form HTML (its <form action="…">); the email
-         box keeps name="email_address". In Kit, the form redirects to https://stedyy.com/beta/?joined -->
-    <form class="beta-form" action="https://app.kit.com/forms/KIT_FORM_ID/subscriptions" method="post" data-not-ready="Sign-ups aren't open yet. Try again soon.">
+    <!-- the address of Abdallah's Kit form (from its HTML embed; the email box keeps name="email_address"). Kit sends
+         people on to https://stedyy.com/beta/?joined; one form serves both pages, and lang.js takes a browser set to
+         French on to index-fr.html?joined -->
+    <form class="beta-form" action="https://app.kit.com/forms/10301983/subscriptions" method="post">
       <div class="beta-field">
         <label class="sr-only" for="email">Your email</label>
         <input id="email" name="email_address" type="email" placeholder="Your email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required>
         <button class="btn" type="submit">Request an invite</button>
       </div>
-      <p class="beta-note" role="status"></p>
     </form>
     <!-- the Founding Crew's collectibles (D-172), in a spot of their own near the form: the app makes a tester founding
          crew the first time a TestFlight build opens, and App Store builds never do -->

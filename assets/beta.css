@@ -97,8 +97,6 @@
   .beta-field input { flex: none; } /* stacked, it keeps its 52 px instead of shrinking to its text */
   .beta-field .btn { width: 100%; }
 }
-/* the form's own note (only while the form isn't wired to Kit yet); announced by VoiceOver as it appears */
-.beta-note:not(:empty) { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--gold-light); }
 
 /* the Founding Crew's collectibles: their own spot near the form, in the Argo plate's platinum, with the Argo
    plate itself beside the words (a .beta-piece, below) */

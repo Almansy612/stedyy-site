@@ -6,7 +6,7 @@
 <script src="../assets/lang.js?v=20261126"></script>
 <!-- ?joined shows "Tu es sur la liste", ?calm the Reduce Motion version; the form's guard; and the start of the
      live 3D plates once the page has drawn (assets/beta.js) -->
-<script src="../assets/beta.js?v=20261208b"></script>
+<script src="../assets/beta.js?v=20261208c"></script>
 <!-- three.js (pinned, as on the home page) draws the live plates; beta3d.js imports it by this name -->
 <script type="importmap">
 { "imports": {
@@ -39,7 +39,7 @@
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- the site's styles, then this page's own; ?v= is the release, as in index.html -->
 <link rel="stylesheet" href="../assets/site.css?v=20261202">
-<link rel="stylesheet" href="../assets/beta.css?v=20261208b">
+<link rel="stylesheet" href="../assets/beta.css?v=20261208c">
 </head>
 <body class="beta-page">
 
@@ -85,15 +85,15 @@
       <li><svg aria-hidden="true"><use href="#i-share"/></svg><span>Partage tes meilleures marques, avec une carte des muscles qui s’illumine partout où tu as travaillé.</span></li>
     </ul>
     </div>
-    <!-- KIT: the action is a placeholder. Put in the address from Kit's form HTML (its <form action="…">); the email
-         box keeps name="email_address". A French form in Kit redirects to https://stedyy.com/beta/index-fr.html?joined -->
-    <form class="beta-form" action="https://app.kit.com/forms/KIT_FORM_ID/subscriptions" method="post" data-not-ready="Les inscriptions ne sont pas encore ouvertes. Réessaie bientôt.">
+    <!-- the address of Abdallah's Kit form, the same as on the English page (the email box keeps name="email_address").
+         Kit sends people on to https://stedyy.com/beta/?joined, and lang.js takes a browser set to French on to
+         index-fr.html?joined -->
+    <form class="beta-form" action="https://app.kit.com/forms/10301983/subscriptions" method="post">
       <div class="beta-field">
         <label class="sr-only" for="email">Ton courriel</label>
         <input id="email" name="email_address" type="email" placeholder="Ton courriel" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required>
         <button class="btn" type="submit">Demander une invitation</button>
       </div>
-      <p class="beta-note" role="status"></p>
     </form>
     <!-- the Founding Crew's collectibles (D-172), in a spot of their own near the form, in the app's own words
          ("l’équipage fondateur", "la plaque Argo", "la couverture de passeport Argo") -->

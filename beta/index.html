@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- a browser set to French gets the French page, beta/index-fr.html (assets/lang.js) -->
+<script src="../assets/lang.js?v=20261126"></script>
+<!-- ?joined shows "You're on the list", ?calm the Reduce Motion version; the form's guard (assets/beta.js) -->
+<script src="../assets/beta.js?v=20261208"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join the Stedy beta</title>
+<meta name="description" content="The gym tracker for busy weeks. The iPhone beta is free and invite only.">
+<meta name="theme-color" content="#060505">
+<link rel="canonical" href="https://stedyy.com/beta/">
+<link rel="alternate" hreflang="en" href="https://stedyy.com/beta/">
+<link rel="alternate" hreflang="fr" href="https://stedyy.com/beta/index-fr.html">
+<!-- how a shared link looks on X, in Messages and the rest. X shows only the picture and the address, so the
+     picture carries the words -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stedy">
+<meta property="og:url" content="https://stedyy.com/beta/">
+<meta property="og:title" content="Join the Stedy beta">
+<meta property="og:description" content="The gym tracker for busy weeks. The iPhone beta is free and invite only.">
+<meta property="og:image" content="https://stedyy.com/assets/img/og-beta.png?v=20261208">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Join the Stedy beta. The gym tracker for busy weeks. The iPhone beta is free and invite only.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- the app icon, Hercl (D-159) -->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png?v=20261202">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png?v=20261202">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=20261202">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the site's styles, then this page's own; ?v= is the release, as in index.html -->
+<link rel="stylesheet" href="../assets/site.css?v=20261202">
+<link rel="stylesheet" href="../assets/beta.css?v=20261208">
+</head>
+<body class="beta-page">
+
+<!-- The beta waitlist (D-180): posts on X link here. The email goes straight to Kit, the email tool, through a
+     plain form: no Kit script, no embed, no cookies. Kit sends people back to /beta/?joined, which shows "You're on
+     the list". index-fr.html is this page in French: make every change in both. -->
+
+<!-- the five lines' symbols, as on the home page (i-share is the iPhone's share symbol) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 12h8M2.5 10v4M21.5 10v4"/><rect x="4.5" y="7.5" width="3.5" height="9" rx="1.2"/><rect x="16" y="7.5" width="3.5" height="9" rx="1.2"/></g></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20.5c0-3.3 3.1-4.4 7-5.4s7-2.1 7-5.4c0-2.4-2.1-3.7-5-3.7"/><path d="M9.5 3.5v6M9.5 3.5h5.5l-1.4 1.6L15 6.7H9.5"/></g></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3.5M8.3 7.2 12 3.5l3.7 3.7"/><path d="M8.5 10.5H7.5a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-4a3 3 0 0 0-3-3h-1"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="../index.html" aria-label="Stedy home"><img src="../assets/img/app-icon.png?v=20261202" width="32" height="32" alt=""><span>Stedy</span></a>
+    <a class="beta-lang" href="index-fr.html" hreflang="fr" lang="fr">Français</a>
+  </div>
+</header>
+
+<main class="beta">
+  <div class="beta-glow" aria-hidden="true"></div>
+
+  <section class="beta-card beta-join" aria-labelledby="join-title">
+    <img class="beta-icon" src="../assets/img/app-icon.png?v=20261202" width="64" height="64" alt="">
+    <h1 id="join-title">Join the Stedy <em>beta</em></h1>
+    <p class="beta-lead">The gym tracker for busy weeks.<br>The iPhone beta is free and invite only.</p>
+    <ul class="beta-list">
+      <li><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>Miss a day? Your plan refits around it</span></li>
+      <li><svg aria-hidden="true"><use href="#i-dumbbell"/></svg><span>Your next weight, worked out from your own lifts</span></li>
+      <li><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>A calendar of every set and every rest</span></li>
+      <li><svg aria-hidden="true"><use href="#i-road"/></svg><span>Roads like Hercules and Thor, plus badges and plates to collect</span></li>
+      <li><svg aria-hidden="true"><use href="#i-share"/></svg><span>Share cards with a muscle heat map</span></li>
+    </ul>
+    <!-- KIT: the action is a placeholder. Put in the address from Kit's form HTML (its <form action="…">); the email
+         box keeps name="email_address". In Kit, the form redirects to https://stedyy.com/beta/?joined -->
+    <form class="beta-form" action="https://app.kit.com/forms/KIT_FORM_ID/subscriptions" method="post" data-not-ready="Sign-ups aren't open yet. Try again soon.">
+      <div class="beta-field">
+        <label class="sr-only" for="email">Your email</label>
+        <input id="email" name="email_address" type="email" placeholder="Your email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required>
+        <button class="btn" type="submit">Request an invite</button>
+      </div>
+      <p class="beta-note" role="status"></p>
+    </form>
+    <p class="beta-under">Invites go out every day. Testers get Premium free during the beta, and a Founding Crew plate later users won't have.</p>
+    <!-- the small print Canada's anti-spam law (CASL) asks for where the email is given; [mailing address] is
+         Abdallah's to fill in -->
+    <p class="beta-fine">Your invite comes from Apple's TestFlight, so Apple gets your email for it. We'll also email you when Stedy launches, and now and then with news about it. From Abdallah Almansy, [mailing address], <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a>. Unsubscribe anytime.</p>
+  </section>
+
+  <section class="beta-card beta-done" aria-labelledby="done-title">
+    <span class="icon-orb" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+    <h1 id="done-title" tabindex="-1">You’re <em>on the list</em></h1>
+    <p class="beta-lead">Invites go out every day, so watch for an email from TestFlight. Get the TestFlight app now so you're ready.</p>
+    <a class="btn" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a>
+  </section>
+</main>
+
+<footer class="beta-foot">
+  <p>© 2026 Stedy. Made by Abdallah Almansy.</p>
+  <p><a href="../privacy.html">Privacy Policy</a>&nbsp;· <a href="../terms.html">Terms of Use</a></p>
+</footer>
+</body>
+</html>

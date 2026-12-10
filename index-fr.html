@@ -60,7 +60,7 @@
 <!-- ?v= is the release: change it whenever a file it's on changes (here, in site.css, site.js, plate3d.js,
      privacy.html and terms.html), so browsers fetch the new files with the new page instead of reusing
      their cached copies for up to 10 minutes (GitHub Pages' max-age) -->
-<link rel="stylesheet" href="assets/site.css?v=20261202">
+<link rel="stylesheet" href="assets/site.css?v=20261210">
 <!-- three.js 0.170.0 draws the 3D weight plate. It's served from this site (assets/vendor, MIT, its licence
      beside it), so no other site sees the visit; plate3d.js imports it by this name -->
 <script type="importmap">
@@ -70,7 +70,7 @@
 </script>
 <!-- start fetching the 3D plate's code early, so it's ready by the time the phone shows -->
 <link rel="modulepreload" href="assets/vendor/three.module.min.js?v=0.170.0">
-<link rel="modulepreload" href="assets/plate3d.js?v=20261202">
+<link rel="modulepreload" href="assets/plate3d.js?v=20261210">
 <link rel="modulepreload" href="assets/plate/plate-scene.js?v=20261202">
 </head>
 <body>
@@ -138,7 +138,7 @@
       <div class="home-hero">
         <span class="gbtn me"><svg><use href="#i-person-circle"/></svg></span>
         <span class="gbtn chat"><svg><use href="#i-bubbles"/></svg></span>
-        <div class="plate-slot"><img src="assets/img/plates/hephaestus-anvil.webp?v=20261202" alt=""></div>
+        <div class="plate-slot"><img src="assets/img/plates/nemean-gold.webp?v=20261210" alt=""></div>
         <div class="week-pill"><small>Cette semaine</small><b>3 sur 4</b></div>
         <div class="badge-pill"><img src="assets/img/badge-morning-star.webp?v=20261202" alt=""></div>
       </div>
@@ -216,7 +216,7 @@
         <p class="eyebrow-badge"><i><svg><use href="#i-heart-fill"/></svg></i>Compatible avec Santé d’Apple</p>
         <h1>Grosse semaine? <em>Une&nbsp;journée manquée?</em></h1>
         <p class="lead">Ça arrive à tout le monde. L’assistant Premium de Stedy réajuste ton plan autour des jours où tu peux t’entraîner, pour continuer d’avancer.</p>
-        <a class="btn" href="#get" data-store>Sur l’App Store en décembre</a>
+        <a class="btn" href="beta/index-fr.html" data-store>Accède en primeur</a>
       </div>
 
       <div class="rig" aria-hidden="true">
@@ -225,7 +225,7 @@
           <div data-phone="hero"></div>
         </div>
         <!-- the plate leaves Home's screen; three.js draws it once loaded, this picture stands in until then -->
-        <div class="hero-plate"><img src="assets/img/plates/hephaestus-anvil.webp?v=20261202" alt=""></div>
+        <div class="hero-plate"><img src="assets/img/plates/nemean-gold.webp?v=20261210" alt=""></div>
       </div>
 
       <div class="pills" aria-hidden="true">
@@ -379,7 +379,7 @@
       <article class="plan free">
         <h3>Gratuit</h3>
         <p>Aussi longtemps que tu t’entraînes.</p>
-        <div class="plan-visual" data-design="hephaestus-anvil" aria-hidden="true"><div class="glowbed"></div><div class="plate-box"><img src="assets/img/plates/hephaestus-anvil.webp?v=20261202" alt=""></div></div>
+        <div class="plan-visual" data-design="hephaestus-anvil" aria-hidden="true"><div class="glowbed"></div><div class="plate-box"><img src="assets/img/plates/hephaestus-anvil.webp?v=20261210" alt=""></div></div>
         <ul>
           <li><svg><use href="#i-list"/></svg><div><b>Saisie illimitée</b><span>Chaque exercice, série et jour de repos, avec tout ton historique.</span></div></li>
           <li><svg><use href="#i-chart"/></svg><div><b>Tendances et progression</b><span>La tendance de chaque exercice, et son état&nbsp;: en hausse, stable ou plus léger que d’habitude.</span></div></li>
@@ -394,7 +394,7 @@
         <p class="eyebrow">Stedy Premium</p>
         <h3>Premium</h3>
         <p>7,99&nbsp;$ par mois, ou 59,99&nbsp;$ par année avec 7 jours gratuits.</p>
-        <div class="plan-visual" data-design="nemean-gold" aria-hidden="true"><div class="glowbed"></div><div class="plate-box"><img src="assets/img/plates/nemean-gold.webp?v=20261202" alt=""></div></div>
+        <div class="plan-visual" data-design="celestial-vault" aria-hidden="true"><div class="glowbed"></div><div class="plate-box"><img src="assets/img/plates/celestial-vault.webp?v=20261210" alt=""></div></div>
         <ul>
           <li><svg><use href="#i-sparkle"/></svg><div><b>Prochaines charges</b><span>Quoi soulever la prochaine fois, à partir de tes propres séances.</span></div></li>
           <li><svg><use href="#i-chart"/></svg><div><b>Aide aux plateaux</b><span>Un plan quand un exercice stagne.</span></div></li>
@@ -529,7 +529,7 @@
       <div class="cta-text">
         <img src="assets/img/app-icon.png?v=20261202" alt="">
         <h2 id="cta-title">Prêt pour un plan qui <em>suit ton&nbsp;rythme?</em></h2>
-        <a class="btn" href="#get" data-store>Sur l’App Store en décembre</a>
+        <a class="btn" href="beta/index-fr.html" data-store>Accède en primeur</a>
       </div>
       <div class="cta-art" aria-hidden="true">
         <!-- the This week widget, drawn large -->
@@ -572,6 +572,6 @@
   </div>
 </footer>
 
-<script type="module" src="assets/site.js?v=20261202"></script>
+<script type="module" src="assets/site.js?v=20261210"></script>
 </body>
 </html>

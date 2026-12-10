@@ -3,7 +3,8 @@
 (() => {
   'use strict';
 
-  // On launch day, put the App Store link here: every [data-store] button then points to it.
+  // On launch day, put the App Store link here: every [data-store] button then points to it. Until then they
+  // lead to the beta waitlist (beta/, D-180) and say "Get early access" / "Accède en primeur".
   const STORE_URL = '';
 
   // ?calm in the address previews the Reduce Motion version
@@ -249,7 +250,7 @@
 
   // the app's 3D plate: three.js loads after the page; until then, or without WebGL, the app's own
   // pictures of the plates show
-  import('./plate3d.js?v=20261202') // the same ?v= as index.html's modulepreload, so it loads once
+  import('./plate3d.js?v=20261210') // the same ?v= as index.html's modulepreload, so it loads once
     .then(async (m) => {
       gl = await m.createHero(stage, { reduceMotion });
       renderHero(shown); // draw its first frame, then cross-fade from the picture

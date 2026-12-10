@@ -1,12 +1,12 @@
 /* Stedy's 3D plate on stedyy.com: the app's own plate (assets/plate/, compiled from the app's
    src/components/plate-logo/plate-scene.ts with its grain and print), lit in the Forge's gold and cream as
    the paywall lights it (paywall-plate.tsx). The hero's plate starts on the phone's Home, rises out of it,
-   then turns over like a coin through the Forge's four plates with the paywall's own motion
+   then turns over like a coin through the paywall's six road plates with the paywall's own motion
    (paywall-motion.ts). site.js decides where it sits on every frame. */
 import * as THREE from 'three';
 import { createPlateScene, REST } from './plate/plate-scene.js?v=20261202';
 
-const V = '?v=20261202';
+const V = '?v=20261210';
 
 // The paywall's light on every design, whatever the theme: halo gold, light cream, shade iron (Forge tokens).
 const LIGHT = { halo: '#E3B26F', light: '#F4EDE4', shade: '#2A2420' };
@@ -14,14 +14,17 @@ const LIGHT = { halo: '#E3B26F', light: '#F4EDE4', shade: '#2A2420' };
 // Each design's rubber, hub and lip, from the app's PlateSkins (theme.ts).
 const SKINS = {
   'hephaestus-anvil': { body: '#2A2F35', steel: '#B4BCC3', rim: '#E07F36' },
-  'milos-bull': { body: '#3C2A1F', steel: '#C98B4E', rim: '#C98B4E' },
-  'hestias-flame': { body: '#47201F', steel: '#B07A4A', rim: '#D6A26C' },
-  'athenas-olive': { body: '#384322', steel: '#C9C2A0', rim: '#A9BA86' },
   'nemean-gold': { body: '#512E34', steel: '#D6A45F', rim: '#D6A45F' },
+  'jade-laurel': { body: '#126B50', steel: '#E5B95D', rim: '#E5B95D' },
+  'celestial-vault': { body: '#333249', steel: '#BCA697', rim: '#BCA697' },
+  'ember-phoenix': { body: '#211D22', steel: '#B97640', rim: '#D19856' },
+  'solar-crown': { body: '#9A532F', steel: '#F4CF85', rim: '#F4CF85' },
+  'world-serpent': { body: '#194A45', steel: '#CFAD72', rim: '#CFAD72' },
 };
 
-// The Forge's four: setup forges one of them from your answers. The hero turns through them in this order.
-export const FORGE_FOUR = ['hephaestus-anvil', 'milos-bull', 'hestias-flame', 'athenas-olive'];
+// The premium plates the app's paywall turns through, in its order (PAYWALL_PLATES, paywall-plate.tsx): road
+// plates, each a different look. Their faces carry 20 KG, printed as the app prints it (plate-weight.ts).
+export const HERO_PLATES = ['nemean-gold', 'jade-laurel', 'celestial-vault', 'ember-phoenix', 'solar-crown', 'world-serpent'];
 
 // The paywall's coin turn (paywall-motion.ts): each design faces you HOLD seconds, swaying a little as if it
 // hung on a peg, then the plate turns over on its upright axis in TURN seconds and the next design comes
@@ -100,7 +103,7 @@ export async function createHero(stage, { reduceMotion }) {
   canvas.setAttribute('aria-hidden', 'true');
   const renderer = makeRenderer(canvas, { powerPreference: 'high-performance' });
   // every design is made before the plate shows, so a turn never waits on one (as on the paywall)
-  const plates = await Promise.all(FORGE_FOUR.map((design) => buildPlate(design, renderer)));
+  const plates = await Promise.all(HERO_PLATES.map((design) => buildPlate(design, renderer)));
   stage.querySelector('.rig').after(canvas);
 
   let w = 1;

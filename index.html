@@ -60,7 +60,7 @@
 <!-- ?v= is the release: change it whenever a file it's on changes (here, in site.css, site.js, plate3d.js,
      privacy.html and terms.html), so browsers fetch the new files with the new page instead of reusing
      their cached copies for up to 10 minutes (GitHub Pages' max-age) -->
-<link rel="stylesheet" href="assets/site.css?v=20261202">
+<link rel="stylesheet" href="assets/site.css?v=20261210">
 <!-- three.js 0.170.0 draws the 3D weight plate. It's served from this site (assets/vendor, MIT, its licence
      beside it), so no other site sees the visit; plate3d.js imports it by this name -->
 <script type="importmap">
@@ -70,7 +70,7 @@
 </script>
 <!-- start fetching the 3D plate's code early, so it's ready by the time the phone shows -->
 <link rel="modulepreload" href="assets/vendor/three.module.min.js?v=0.170.0">
-<link rel="modulepreload" href="assets/plate3d.js?v=20261202">
+<link rel="modulepreload" href="assets/plate3d.js?v=20261210">
 <link rel="modulepreload" href="assets/plate/plate-scene.js?v=20261202">
 </head>
 <body>
@@ -127,27 +127,14 @@
 </svg>
 
 <!-- the phone screens, in app points (393 pt wide), cloned by site.js wherever a phone appears -->
-<!-- Home (D-028, D-160) in the light Ember theme, as the app draws it: the lit hero with the profile and
+<!-- Home: a photo of the real app in light Ember (assets/img/phone-home.webp), its plate left out for the 3D one. Before 2026-12-10 it was drawn here (D-028, D-160) in the light Ember theme, as the app draws it: the lit hero with the profile and
      Assistant buttons, the plate, the week pill and the Morning Star badge; below it the Passport's wave lines
      (site.js draws them with the app's formula) and the tab bar. Without the class "light" it is Home in dark. -->
 <template id="phone-home">
-  <div class="phone">
-    <div class="screen light">
-      <div class="island"></div>
-      <div class="status"><span>9:41</span><span class="sig"><svg viewBox="0 0 18 12"><use href="#i-signal"/></svg><svg viewBox="0 0 16 12"><use href="#i-wifi"/></svg><svg viewBox="0 0 27 12"><use href="#i-battery"/></svg></span></div>
-      <div class="home-hero">
-        <span class="gbtn me"><svg><use href="#i-person-circle"/></svg></span>
-        <span class="gbtn chat"><svg><use href="#i-bubbles"/></svg></span>
-        <div class="plate-slot"><img src="assets/img/plates/hephaestus-anvil.webp?v=20261202" alt=""></div>
-        <div class="week-pill"><small>This week</small><b>3 of 4</b></div>
-        <div class="badge-pill"><img src="assets/img/badge-morning-star.webp?v=20261202" alt=""></div>
-      </div>
-      <svg class="waves" viewBox="0 0 393 467"><path/></svg>
-      <div class="tabbar">
-        <div class="tabs"><span class="on"><svg><use href="#i-tab-house"/></svg></span><span><svg><use href="#i-tab-calendar"/></svg></span><span><svg><use href="#i-tab-chart"/></svg></span><span><svg><use href="#i-tab-columns"/></svg></span></div>
-        <span class="tab-plus"><svg><use href="#i-plus"/></svg></span>
-      </div>
-      <div class="home-ind"></div>
+  <div class="phone photo">
+    <img class="phone-shot" src="assets/img/phone-home.webp?v=20261210" alt="">
+    <div class="photo-screen">
+      <div class="plate-slot"><img src="assets/img/plates/nemean-gold.webp?v=20261210" alt=""></div>
     </div>
   </div>
 </template>
@@ -216,7 +203,7 @@
         <p class="eyebrow-badge"><i><svg><use href="#i-heart-fill"/></svg></i>Works with Apple Health</p>
         <h1>Busy week? <em>Missed a day?</em></h1>
         <p class="lead">It happens to all of us. With Premium, Stedy's Assistant can refit your plan around the days you can train, so you keep moving forward.</p>
-        <a class="btn" href="#get" data-store>On the App Store in December</a>
+        <a class="btn" href="beta/" data-store>Get early access</a>
       </div>
 
       <div class="rig" aria-hidden="true">
@@ -225,7 +212,7 @@
           <div data-phone="hero"></div>
         </div>
         <!-- the plate leaves Home's screen; three.js draws it once loaded, this picture stands in until then -->
-        <div class="hero-plate"><img src="assets/img/plates/hephaestus-anvil.webp?v=20261202" alt=""></div>
+        <div class="hero-plate"><img src="assets/img/plates/nemean-gold.webp?v=20261210" alt=""></div>
       </div>
 
       <div class="pills" aria-hidden="true">
@@ -379,7 +366,7 @@
       <article class="plan free">
         <h3>Free</h3>
         <p>For as long as you train.</p>
-        <div class="plan-visual" data-design="hephaestus-anvil" aria-hidden="true"><div class="glowbed"></div><div class="plate-box"><img src="assets/img/plates/hephaestus-anvil.webp?v=20261202" alt=""></div></div>
+        <div class="plan-visual" data-design="hephaestus-anvil" aria-hidden="true"><div class="glowbed"></div><div class="plate-box"><img src="assets/img/plates/hephaestus-anvil.webp?v=20261210" alt=""></div></div>
         <ul>
           <li><svg><use href="#i-list"/></svg><div><b>Unlimited logging</b><span>Every lift, set and rest day, with your full history.</span></div></li>
           <li><svg><use href="#i-chart"/></svg><div><b>Trends and progress</b><span>Each lift's trend, and its status: going up, holding or lighter than usual.</span></div></li>
@@ -394,7 +381,7 @@
         <p class="eyebrow">Stedy Premium</p>
         <h3>Premium</h3>
         <p>$7.99 a month, or $59.99 a year with 7 days free.</p>
-        <div class="plan-visual" data-design="nemean-gold" aria-hidden="true"><div class="glowbed"></div><div class="plate-box"><img src="assets/img/plates/nemean-gold.webp?v=20261202" alt=""></div></div>
+        <div class="plan-visual" data-design="celestial-vault" aria-hidden="true"><div class="glowbed"></div><div class="plate-box"><img src="assets/img/plates/celestial-vault.webp?v=20261210" alt=""></div></div>
         <ul>
           <li><svg><use href="#i-sparkle"/></svg><div><b>Next weights</b><span>What to lift next time, from your own sessions.</span></div></li>
           <li><svg><use href="#i-chart"/></svg><div><b>Plateau help</b><span>A plan when a lift stops moving.</span></div></li>
@@ -529,7 +516,7 @@
       <div class="cta-text">
         <img src="assets/img/app-icon.png?v=20261202" alt="">
         <h2 id="cta-title">Ready for a plan that <em>keeps up?</em></h2>
-        <a class="btn" href="#get" data-store>On the App Store in December</a>
+        <a class="btn" href="beta/" data-store>Get early access</a>
       </div>
       <div class="cta-art" aria-hidden="true">
         <!-- the This week widget, drawn large -->
@@ -572,6 +559,6 @@
   </div>
 </footer>
 
-<script type="module" src="assets/site.js?v=20261202"></script>
+<script type="module" src="assets/site.js?v=20261210"></script>
 </body>
 </html>

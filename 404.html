@@ -12,7 +12,20 @@
      - any other missing page: says so, with a way home.
      English or French as on the rest of the site: the reader's own pick on this visit, else the browser's language
      (assets/lang.js). -->
-<title>Page not found · Stedy</title>
+<!-- Link previews (Messages, WhatsApp, X) read the page without running its script, and the links people share
+     to an address with no file are invites: so the title and preview speak of an invite; the script then sets
+     the tab title for what the page turns out to be. -->
+<title>Stedy</title>
+<meta name="description" content="Someone invited you to be friends on Stedy, the gym tracker that keeps up when your week doesn't.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stedy">
+<meta property="og:title" content="You’re invited to Stedy">
+<meta property="og:description" content="Someone invited you to be friends on Stedy, the gym tracker that keeps up when your week doesn't.">
+<meta property="og:image" content="https://stedyy.com/assets/img/og-beta.png?v=20261208">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stedy, the gym tracker that keeps up when your week doesn't.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#060505">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=20261202">
@@ -107,7 +120,10 @@
     $('privacy').href = words.privacy[0]; $('privacy').textContent = words.privacy[1];
     $('terms').href = words.terms[0]; $('terms').textContent = words.terms[1];
   }
-  if (!match) return;
+  if (!match) {
+    if (!french) document.title = 'Page not found · Stedy';
+    return;
+  }
   document.title = words.inviteTab;
   $('title').innerHTML = words.inviteTitle;
   $('lead').textContent = words.inviteLead;

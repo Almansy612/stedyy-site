@@ -6,11 +6,13 @@
 <!-- GitHub Pages shows this page for any address it has no file for, so its paths start at the site's root.
      Two jobs (D-207):
      - a Friends invite, stedyy.com/f/<token>: with Stedy installed and the site's
-       .well-known/apple-app-site-association in place, iOS opens the app and this page never shows. Without the
-       app (or opened elsewhere), it says what the link is, opens Stedy by its own link, and points to the beta;
+       .well-known/apple-app-site-association in place, iOS opens the app and this page never shows. So the people
+       who see it mostly don't have Stedy yet: the button takes them to the beta, and a link under it opens the
+       invite in Stedy by the app's own address for those who do (an app's built-in browser, which skips the app);
      - any other missing page: says so, with a way home.
-     English or French by the browser's language, as the rest of the site does (assets/lang.js). -->
-<title>Stedy</title>
+     English or French as on the rest of the site: the reader's own pick on this visit, else the browser's language
+     (assets/lang.js). -->
+<title>Page not found · Stedy</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#060505">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=20261202">
@@ -31,7 +33,7 @@
 
 <header class="site-header">
   <div class="bar">
-    <a class="logo" href="/" aria-label="Stedy home"><img src="/assets/img/app-icon.png?v=20261202" width="32" height="32" alt=""><span>Stedy</span></a>
+    <a class="logo" id="logo" href="/" aria-label="Stedy home"><img src="/assets/img/app-icon.png?v=20261202" width="32" height="32" alt=""><span>Stedy</span></a>
   </div>
 </header>
 
@@ -40,7 +42,7 @@
   <section class="beta-card" aria-labelledby="title">
     <img class="beta-icon" src="/assets/img/app-icon.png?v=20261202" width="64" height="64" alt="">
     <h1 id="title">Page <em>not&nbsp;found</em></h1>
-    <p class="beta-lead" id="lead">There's nothing at this address.</p>
+    <p class="beta-lead" id="lead">There’s nothing at this address.</p>
     <div class="invite-actions">
       <a class="btn" id="main" href="/">Go to the home page</a>
       <p class="invite-other" id="other" hidden></p>
@@ -56,32 +58,48 @@
 
 <script>
 (function () {
-  // The invite's token is the app server's: 10 to 32 letters and digits (fr_invites); anything else is a missing page.
+  // An invite's token is the app server's: 10 to 32 letters and digits (fr_invite_links); anything else is a missing page.
   var match = /^\/f\/([A-Za-z0-9]{10,32})\/?$/.exec(location.pathname);
-  var french = /^fr\b/i.test(navigator.language || '');
+  var chosen = null;
+  try {
+    chosen = sessionStorage.getItem('lang');
+  } catch (error) {
+    // Private browsing can block storage: then the browser's language decides, as in assets/lang.js.
+  }
+  var french = chosen ? chosen === 'fr' : /^fr\b/i.test(navigator.language || '');
+  // Only these fixed strings go into the page as HTML; the token goes in only as a link's address, below.
   var words = french ? {
     lang: 'fr',
+    pageTitle: 'Page introuvable · Stedy',
     title: 'Page <em>introuvable</em>',
-    lead: "Il n'y a rien à cette adresse.",
-    home: "Aller à l'accueil",
-    inviteTitle: 'Tu es <em>invité</em> sur Stedy',
-    inviteLead: "Quelqu'un veut s'entraîner à tes côtés sur Stedy : voir vos semaines, grimper les Routes ensemble et former un groupe.",
-    open: 'Ouvrir dans Stedy',
-    other: "Pas encore Stedy ? <a href=\"/beta/index-fr.html\">Obtiens un accès anticipé</a>",
-    note: "Ouvre ce lien sur ton iPhone, avec Stedy installé, pour voir l'invitation.",
+    lead: 'Il n’y a rien à cette adresse.',
+    home: 'Aller à l’accueil',
+    logo: 'Accueil Stedy',
+    inviteTab: 'Invitation · Stedy',
+    inviteTitle: 'On t’<em>invite</em> sur Stedy',
+    inviteLead: 'Quelqu’un t’invite à devenir amis sur Stedy, pour suivre vos semaines d’entraînement et vous retrouver sur les Routes.',
+    beta: '/beta/index-fr.html',
+    getStedy: 'Accède à Stedy en primeur',
+    other: 'Tu as déjà Stedy&nbsp;? <a id="open">Ouvre l’invitation dans Stedy</a>',
+    note: 'Stedy est une app iPhone&nbsp;: ouvre ce lien sur ton iPhone pour voir l’invitation.',
     privacy: ['/privacy-fr.html', 'Politique de confidentialité'],
-    terms: ['/terms-fr.html', "Conditions d'utilisation"]
+    terms: ['/terms-fr.html', 'Conditions d’utilisation']
   } : {
     lang: 'en',
+    inviteTab: 'Invitation · Stedy',
     inviteTitle: 'You’re <em>invited</em> to Stedy',
-    inviteLead: 'Someone wants to train alongside you on Stedy: see each other’s weeks, climb the Roads together and make a group.',
-    open: 'Open in Stedy',
-    other: 'No Stedy yet? <a href="/beta/">Get early access</a>',
-    note: 'Open this link on your iPhone, with Stedy installed, to see the invite.'
+    inviteLead: 'Someone invited you to be friends on Stedy, to follow each other’s training weeks and meet on the Roads.',
+    beta: '/beta/',
+    getStedy: 'Get early access',
+    other: 'Already have Stedy? <a id="open">Open the invite in Stedy</a>',
+    note: 'Stedy is an iPhone app: open this link on your iPhone to see the invite.'
   };
   var $ = function (id) { return document.getElementById(id); };
   document.documentElement.lang = words.lang;
   if (french) {
+    document.title = words.pageTitle;
+    $('logo').setAttribute('aria-label', words.logo);
+    $('logo').href = '/index-fr.html';
     $('title').innerHTML = words.title;
     $('lead').textContent = words.lead;
     $('main').textContent = words.home;
@@ -90,14 +108,16 @@
     $('terms').href = words.terms[0]; $('terms').textContent = words.terms[1];
   }
   if (!match) return;
+  document.title = words.inviteTab;
   $('title').innerHTML = words.inviteTitle;
   $('lead').textContent = words.inviteLead;
-  // The app's own link, which every build of Stedy opens; the invite screen there still asks before anything is accepted.
-  $('main').textContent = words.open;
-  $('main').href = 'steady://friends/invite/' + match[1];
+  $('main').textContent = words.getStedy;
+  $('main').href = words.beta;
   $('other').innerHTML = words.other;
+  // The app's own address, which every build of Stedy opens; its invite screen still asks before anything is accepted.
+  $('open').href = 'steady://friends/invite/' + match[1];
   $('other').hidden = false;
-  $('note').textContent = words.note;
+  $('note').innerHTML = words.note;
   $('note').hidden = false;
 })();
 </script>

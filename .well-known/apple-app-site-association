@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["A573RY94M6.com.steadysteel.app"],
+        "components": [
+          { "/": "/f/*", "comment": "Friends invites open in Stedy (D-207)" }
+        ]
+      }
+    ]
+  }
+}

@@ -50,7 +50,7 @@
   <div class="legal-glow" aria-hidden="true"></div>
   <div class="legal-head">
     <h1>Politique de <em>confidentialité</em></h1>
-    <p class="legal-lead">Stedy, le journal de musculation pour iPhone.<br>En vigueur le 4&nbsp;octobre&nbsp;2026, mise à jour le 26&nbsp;décembre&nbsp;2026.</p>
+    <p class="legal-lead">Stedy, le journal de musculation pour iPhone.<br>En vigueur le 4&nbsp;octobre&nbsp;2026, mise à jour le 27&nbsp;décembre&nbsp;2026.</p>
     <p class="legal-lang"><a href="privacy.html" hreflang="en" lang="en">English</a></p>
   </div>
   <div class="legal-text">
@@ -65,7 +65,7 @@
         <li>Si tu l’actives, Stedy enregistre tes entraînements terminés dans l’app Santé de ton iPhone. Il ne lit jamais tes données de santé.</li>
         <li>Premium est payé par l’entremise d’Apple. RevenueCat, notre service d’abonnement, vérifie si tu l’as, sans ton nom, ton compte ni tes entraînements (voir Abonnements).</li>
         <li>Aucune publicité et aucun pistage dans l’app. Expo, qui livre les mises à jour de l’app, compte les installations actives à l’aide d’un identifiant aléatoire (voir Mises à jour de l’app). Nous ne vendons jamais tes données.</li>
-        <li>Les rapports de vitesse et d’erreurs sont envoyés seulement si tu les autorises, et ne contiennent jamais tes entraînements. Tu peux les désactiver en tout temps dans Préférences.</li>
+        <li>Les rapports d’utilisation et d’erreurs sont envoyés seulement si tu les autorises. Ils disent comment tu te déplaces dans l’app et combien d’entraînements tu as terminés, jamais ce qu’ils contiennent. Tu peux les désactiver en tout temps dans Préférences.</li>
         <li>Si tu t’inscris à la liste d’attente de la bêta sur notre site Web, ton adresse courriel est transmise à Kit, notre service de courriel, et à Apple pour ton invitation TestFlight. Les courriels de Kit comptent les ouvertures et les clics (voir Liste d’attente de la bêta).</li>
       </ul>
     </section>
@@ -137,9 +137,17 @@
     <h2>Mises à jour de l’app</h2>
     <p>Stedy vérifie auprès du service de mises à jour d’Expo s’il y a de petites mises à jour de l’app. Cette demande envoie des renseignements techniques, comme la version de l’app et la plateforme de l’appareil, ainsi qu’un identifiant aléatoire pour cette installation, créé à la première ouverture de l’app. Il n’est créé ni à partir de ton appareil, ni de ton compte Apple, ni de ton compte Stedy. Expo stocke cet identifiant et ton adresse IP avec un enregistrement de chaque demande, et s’en sert pour compter les installations actives et les mises à jour qui ont échoué. Si une mise à jour ne démarre pas, le message d’erreur est envoyé à Expo, qui le garde trois jours dans ses journaux. Rien de tout cela n’inclut tes entraînements ou ton compte.</p>
 
-    <h2>Rapports de vitesse et d’erreurs</h2>
-    <p>Stedy peut envoyer des rapports qui nous aident à trouver les écrans lents ou qui plantent. <strong>Rien n’est envoyé sans ton autorisation.</strong> Stedy le demande une seule fois, à l’accueil après la configuration et jamais pendant un entraînement : « Autoriser “Stedy” à envoyer des rapports de vitesse et d’erreurs? » Tu peux changer ta réponse en tout temps dans Préférences, sous Rapports. Quand les rapports sont désactivés, rien n’est recueilli pour plus tard.</p>
-    <p>Si tu les autorises, Stedy envoie à Expo, notre fournisseur de services pour l’app :</p>
+    <h2>Rapports d’utilisation et d’erreurs</h2>
+    <p>Stedy peut envoyer des rapports qui nous aident à améliorer l’app. <strong>Rien n’est envoyé sans ton autorisation.</strong> Stedy le demande une seule fois, quand tu appuies sur Commencer, ou à l’accueil si tu l’avais déjà configuré : « Autoriser “Stedy” à envoyer des rapports d’utilisation et d’erreurs? » Tu peux changer ta réponse en tout temps dans Préférences, sous Rapports. Quand les rapports sont désactivés, rien n’est recueilli pour plus tard. Si la date de naissance que tu enregistres indique que tu n’as pas l’âge requis pour un compte là où tu vis (voir Enfants), Stedy n’en envoie aucun.</p>
+    <p>Si tu les autorises, Stedy envoie à PostHog, notre fournisseur d’analyse :</p>
+    <ul>
+      <li>les pages de la configuration que tu atteins, et si Stedy a fait ton plan, si tu as nommé tes propres journées ou si tu as passé cette étape;</li>
+      <li>le fait que tu as terminé un entraînement, et si c’était ton premier, ton deuxième, ton troisième, etc.;</li>
+      <li>les écrans que tu ouvres, par le nom de l’écran, jamais ce qui s’y trouve;</li>
+      <li>avec chacun de ces éléments, l’heure, la version de l’app, si elle vient de TestFlight ou de l’App Store, ta version d’iOS, et un identifiant aléatoire pour cette installation. Il n’est créé ni à partir de ton appareil, ni de ton compte Apple, ni de ton compte Stedy, et il est supprimé quand tu désactives les rapports.</li>
+    </ul>
+    <p>PostHog reçoit ton adresse IP avec chaque demande, comme tout service en ligne. Il ne la stocke pas pour nous, et n’en déduit pas où tu es.</p>
+    <p>Stedy envoie aussi à Expo, notre fournisseur de services pour l’app :</p>
     <ul>
       <li>le temps que l’app prend pour démarrer, et le temps que chaque écran prend pour s’afficher, avec le nom de l’écran;</li>
       <li>la version de l’app, le modèle de ton iPhone, ta version d’iOS et ta langue, et l’état de l’appareil, comme le mode Économie d’énergie, le niveau et la recharge de la pile, l’état thermique et le type de réseau;</li>
@@ -147,7 +155,7 @@
       <li>quand quelque chose ne va pas dans l’app ou qu’elle plante, le message d’erreur et l’endroit dans le code de l’app où c’est arrivé;</li>
       <li>un identifiant aléatoire pour cette installation, et un autre pour chaque ouverture de l’app, qui permettent de regrouper les rapports. Ils ne sont créés ni à partir de ton appareil, ni de ton compte Apple, ni de ton compte Stedy, et celui de l’installation change si tu réinstalles l’app (restaurer une sauvegarde d’iPhone peut ramener le précédent).</li>
     </ul>
-    <p>Expo stocke aussi l’adresse IP d’où vient chaque rapport, et le pays qui en est déduit. Les rapports n’incluent jamais tes entraînements, tes exercices ni leurs noms, tes réponses de configuration, tes conversations avec l’assistant ou les renseignements de ton compte, et ils ne sont pas liés à ton compte. Nous les utilisons seulement pour trouver et corriger des problèmes dans Stedy.</p>
+    <p>Expo stocke aussi l’adresse IP d’où vient chaque rapport, et le pays qui en est déduit. Les rapports n’incluent jamais tes exercices ni leurs noms, tes poids ni tes répétitions, tes autres réponses de configuration, tes conversations avec l’assistant ou les renseignements de ton compte, et ils ne sont pas liés à ton compte. Nous les utilisons seulement pour améliorer Stedy, et pour trouver et corriger ses problèmes.</p>
 
     <h2>Abonnements</h2>
     <p>Stedy Premium est un abonnement vendu dans l’App Store. Apple reçoit le paiement selon ses propres conditions; Stedy ne voit jamais tes renseignements de paiement. Pour savoir si tu as Premium, Stedy utilise RevenueCat, notre service d’abonnement. Chaque fois que Stedy s’ouvre, et quand tu achètes ou restaures Premium, il envoie à RevenueCat :</p>
@@ -169,8 +177,8 @@
     <p>Ton adresse reste sur la liste jusqu’à ce que tu te désabonnes. Ensuite, Kit garde ton inscription, marquée comme désabonnée, pour que nous ne t’écrivions plus par erreur; si tu nous le demandes, nous la supprimons complètement. Pour quitter la liste, utilise le lien de désabonnement dans n’importe lequel de nos courriels, ou écris à <a href="mailto:support@stedyy.com">support@stedyy.com</a>.</p>
 
     <h2>Qui traite tes données, et où</h2>
-    <p>Supabase (comptes, sauvegardes de compte, et Amis et groupes), Expo (mises à jour de l’app, notifications sur tes amis, et rapports de vitesse et d’erreurs), RevenueCat (abonnements) et Kit (liste d’attente de la bêta) sont des fournisseurs de services. Ils traitent tes données seulement pour nous, selon des ententes de traitement des données qui les obligent à les garder confidentielles et en sécurité et à les utiliser seulement pour fournir leur service : la même protection que celle de cette politique. À part ce que tu choisis de montrer à d’autres personnes par Amis et groupes, nous ne partageons tes données avec personne d’autre. Apple et Google fournissent la connexion, et Apple livre les notifications et envoie les invitations TestFlight, selon leurs propres politiques de confidentialité; Instagram reçoit une image seulement quand tu en partages une avec lui. GitHub héberge notre site, y compris les pages de liens d’invitation, selon sa propre politique de confidentialité : il reçoit l’adresse que tu ouvres (un lien d’invitation contient un code aléatoire) et ton adresse IP.</p>
-    <p>Supabase stocke les données de compte, les sauvegardes de compte et les données d’Amis au Canada (Montréal). Ses journaux techniques sont stockés dans l’Union européenne, et son réseau de diffusion et son équipe de soutien peuvent traiter des données dans d’autres pays, dont les États-Unis. Expo, RevenueCat, Kit et GitHub sont aux États-Unis. Tes renseignements peuvent donc être communiqués à l’extérieur du Québec et du Canada, où ils sont soumis aux lois de ces endroits.</p>
+    <p>Supabase (comptes, sauvegardes de compte, et Amis et groupes), Expo (mises à jour de l’app, notifications sur tes amis, et rapports de vitesse et d’erreurs), PostHog (rapports d’utilisation), RevenueCat (abonnements) et Kit (liste d’attente de la bêta) sont des fournisseurs de services. Ils traitent tes données seulement pour nous, selon des ententes de traitement des données qui les obligent à les garder confidentielles et en sécurité et à les utiliser seulement pour fournir leur service : la même protection que celle de cette politique. À part ce que tu choisis de montrer à d’autres personnes par Amis et groupes, nous ne partageons tes données avec personne d’autre. Apple et Google fournissent la connexion, et Apple livre les notifications et envoie les invitations TestFlight, selon leurs propres politiques de confidentialité; Instagram reçoit une image seulement quand tu en partages une avec lui. GitHub héberge notre site, y compris les pages de liens d’invitation, selon sa propre politique de confidentialité : il reçoit l’adresse que tu ouvres (un lien d’invitation contient un code aléatoire) et ton adresse IP.</p>
+    <p>Supabase stocke les données de compte, les sauvegardes de compte et les données d’Amis au Canada (Montréal). Ses journaux techniques sont stockés dans l’Union européenne, et son réseau de diffusion et son équipe de soutien peuvent traiter des données dans d’autres pays, dont les États-Unis. PostHog stocke les rapports d’utilisation dans l’Union européenne; c’est une entreprise des États-Unis, et son équipe peut traiter des données à partir de là et d’autres pays. Expo, RevenueCat, Kit et GitHub sont aux États-Unis. Tes renseignements peuvent donc être communiqués à l’extérieur du Québec et du Canada, où ils sont soumis aux lois de ces endroits.</p>
 
     <h2>Combien de temps nous gardons les données</h2>
     <ul>
@@ -180,6 +188,7 @@
       <li><strong>Registres de session</strong> (adresse IP et type d’appareil) : jusqu’à ce que tu te déconnectes ou supprimes ton compte.</li>
       <li><strong>Journaux techniques de Supabase</strong> (qui peuvent contenir des adresses IP) : de un à sept jours, selon notre forfait, puis supprimés automatiquement.</li>
       <li><strong>Registres des mises à jour</strong> (l’identifiant aléatoire de l’installation et l’adresse IP) : gardés par Expo pour compter les installations; les messages d’erreur des mises à jour qui ont échoué, trois jours.</li>
+      <li><strong>Rapports d’utilisation</strong> (seulement si tu les autorises) : gardés par PostHog pendant un an, puis supprimés.</li>
       <li><strong>Rapports de vitesse et d’erreurs</strong> (seulement si tu les autorises) : gardés par Expo environ trois mois (jusqu’à 93 jours), puis supprimés.</li>
       <li><strong>Registres d’abonnement</strong> (les identifiants de RevenueCat et tes achats Premium) : gardés par RevenueCat tant que Stedy l’utilise, pour que Premium puisse être restauré. Ils ne sont liés ni à ton nom ni à ton compte; pour demander leur suppression, écris-nous.</li>
       <li><strong>Liste d’attente de la bêta</strong> (adresse courriel, date d’inscription, ouvertures et clics) : jusqu’à ce que tu te désabonnes; ensuite, Kit garde ton inscription marquée comme désabonnée, pour que nous ne t’écrivions plus, jusqu’à ce que tu nous demandes de la supprimer.</li>
@@ -191,13 +200,13 @@
     <h2>Ce que nous ne faisons pas</h2>
     <ul>
       <li>Aucune publicité et aucun pistage publicitaire.</li>
-      <li>Aucun pistage à travers les apps ou les sites Web d’autres entreprises, et aucune analyse publicitaire. Le compte des installations d’Expo, la vérification d’abonnement de RevenueCat, les rapports facultatifs de vitesse et d’erreurs et le compte des ouvertures et des clics des courriels de la liste d’attente sont expliqués plus haut.</li>
+      <li>Aucun pistage à travers les apps ou les sites Web d’autres entreprises, et aucune analyse publicitaire. Le compte des installations d’Expo, la vérification d’abonnement de RevenueCat, les rapports facultatifs d’utilisation et d’erreurs et le compte des ouvertures et des clics des courriels de la liste d’attente sont expliqués plus haut.</li>
       <li>Nous ne vendons ni ne partageons jamais tes données avec des courtiers en données.</li>
       <li>Nous n’utilisons jamais tes données de santé ou d’entraînement, ni tes photos, pour la publicité ou le marketing.</li>
     </ul>
 
     <h2>Tes droits et tes choix</h2>
-    <p>Tu peux voir et modifier tout ce que tu as noté dans l’app elle-même, et le supprimer en supprimant l’app. Tu peux retirer une permission en tout temps : te déconnecter ou supprimer ton compte (ce qui supprime la sauvegarde de ton compte) à partir de ton profil dans Stedy; quitter Amis, ou désactiver « À l’entraînement » ou ton passeport, à partir de ta carte dans Social; désactiver Santé et les rapports de vitesse et d’erreurs dans Préférences; et désactiver la caméra, Santé et les notifications pour Stedy dans les Réglages de ton iPhone. Les rapports déjà envoyés ne sont pas liés à toi, alors ils ne peuvent pas être associés à toi pour être supprimés, et ils sont retirés à la fin de la période de conservation d’Expo.</p>
+    <p>Tu peux voir et modifier tout ce que tu as noté dans l’app elle-même, et le supprimer en supprimant l’app. Tu peux retirer une permission en tout temps : te déconnecter ou supprimer ton compte (ce qui supprime la sauvegarde de ton compte) à partir de ton profil dans Stedy; quitter Amis, ou désactiver « À l’entraînement » ou ton passeport, à partir de ta carte dans Social; désactiver Santé et les rapports d’utilisation et d’erreurs dans Préférences; et désactiver la caméra, Santé et les notifications pour Stedy dans les Réglages de ton iPhone. Les rapports déjà envoyés ne sont pas liés à toi, alors ils ne peuvent pas être associés à toi pour être supprimés, et ils sont retirés à la fin des périodes de conservation ci-dessus.</p>
     <p>Tu peux nous demander quels renseignements personnels nous détenons à ton sujet, en obtenir une copie, ou les faire corriger ou supprimer : écris à <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a> et nous répondrons dans les 30 jours. Tu peux aussi porter plainte auprès du <a href="https://www.priv.gc.ca/fr/signaler-un-probleme/">Commissariat à la protection de la vie privée du Canada</a> ou, au Québec, de la <a href="https://www.cai.gouv.qc.ca/">Commission d’accès à l’information</a>.</p>
 
     <h2>Si tu es dans l’UE, au Royaume-Uni ou en Suisse</h2>
@@ -206,7 +215,7 @@
       <li><strong>Ton compte et sa sauvegarde :</strong> pour fournir le service que tu demandes en te connectant. Comme la sauvegarde contient des renseignements sur ton corps, comme ton poids et ta taille, nous nous appuyons aussi sur ton consentement, que tu donnes en choisissant de te connecter et que tu peux retirer en tout temps en supprimant ton compte.</li>
       <li><strong>Amis et groupes :</strong> ton consentement, que tu donnes en le configurant et que tu peux retirer en tout temps avec Quitter Amis ou en supprimant ton compte. Comme un résumé de ton entraînement peut en dire un peu sur ta santé, c’est ton consentement explicite à le partager avec les personnes décrites sous Amis et groupes. Montrer ton passeport a son propre consentement : tu le donnes quand Stedy te le demande, ta réponse est gardée avec ton compte, et tu peux le retirer en tout temps avec l’interrupteur sous Palmarès. Les notifications sur tes amis reposent aussi sur ton consentement : tu le donnes en autorisant les notifications de Stedy et, pour celles qui parlent de toi, en partageant « À l’entraînement », et tu peux le retirer en tout temps en désactivant l’un ou l’autre. Garder les signalements, les blocages faits par d’autres et les demandes refusées après qu’une personne a quitté Amis : notre intérêt légitime à garder Amis sûr.</li>
       <li><strong>Vérification d’abonnement et mises à jour de l’app :</strong> pour te fournir Premium, et notre intérêt légitime à garder l’app fonctionnelle et à jour.</li>
-      <li><strong>Rapports de vitesse et d’erreurs :</strong> ton consentement, que tu peux retirer dans Préférences.</li>
+      <li><strong>Rapports d’utilisation et d’erreurs :</strong> ton consentement, que tu peux retirer dans Préférences.</li>
       <li><strong>La liste d’attente de la bêta :</strong> ton consentement, que tu donnes en t’inscrivant et que tu peux retirer en tout temps en te désabonnant; ensuite, notre intérêt légitime à ne plus t’écrire.</li>
     </ul>
     <p>Tu as le droit d’accéder à tes données, de les faire corriger ou effacer, d’en limiter l’utilisation ou de t’y opposer, de les recevoir dans un format portable, et de retirer ton consentement. Tu peux aussi porter plainte auprès de l’autorité de protection des données de l’endroit où tu vis. Les données de ton compte sont stockées au Canada, dont la loi sur la vie privée pour les entreprises a été reconnue comme adéquate par la Commission européenne, et la liste d’attente de la bêta, aux États-Unis. Les données peuvent être traitées aux États-Unis et dans d’autres pays selon des clauses contractuelles types ou le Cadre de protection des données. Nous ne prenons aucune décision automatisée qui a un effet juridique ou semblable sur toi. Tu n’as à nous fournir aucune donnée pour utiliser Stedy; un compte a besoin du nom et de l’adresse courriel que partage Apple ou Google, et sans eux tu ne peux pas en avoir un.</p>
@@ -220,7 +229,7 @@
     <h2>Modifications de cette politique</h2>
     <p>Si Stedy commence à traiter les données autrement, nous mettrons à jour cette page et la date en haut avant que le changement arrive dans l’app, et si le changement te concerne, nous le dirons dans l’app.</p>
 
-    <p class="legal-end">Dernière mise à jour : 26 décembre 2026&nbsp;· <a href="terms-fr.html">Conditions d’utilisation</a>&nbsp;· <a href="privacy.html" hreflang="en" lang="en">English</a>&nbsp;· <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a></p>
+    <p class="legal-end">Dernière mise à jour : 27 décembre 2026&nbsp;· <a href="terms-fr.html">Conditions d’utilisation</a>&nbsp;· <a href="privacy.html" hreflang="en" lang="en">English</a>&nbsp;· <a href="mailto:abdallah@stedyy.com">abdallah@stedyy.com</a></p>
   </div>
 </main>
 

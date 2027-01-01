@@ -6,9 +6,10 @@
 <!-- GitHub Pages shows this page for any address it has no file for, so its paths start at the site's root.
      Two jobs (D-207):
      - a Friends invite, stedyy.com/f/<token>: with Stedy installed and the site's
-       .well-known/apple-app-site-association in place, iOS opens the app and this page never shows. So the people
-       who see it mostly don't have Stedy yet: the button takes them to the beta, and a link under it opens the
-       invite in Stedy by the app's own address for those who do (an app's built-in browser, which skips the app);
+       .well-known/apple-app-site-association in place, iOS opens the app and this page never shows. It does
+       show in another app's built-in browser, which skips the app, and without Stedy. So on an iPhone the button opens
+       the invite in Stedy by the app's own address, and a link under it goes to the beta for who doesn't have Stedy
+       yet. Anywhere else the button goes to the beta, and the note says to open the link on the iPhone;
      - any other missing page: says so, with a way home.
      English or French as on the rest of the site: the reader's own pick on this visit, else the browser's language
      (assets/lang.js). -->
@@ -93,7 +94,9 @@
     inviteLead: 'Quelqu’un t’invite à devenir amis sur Stedy, pour suivre vos semaines d’entraînement et vous retrouver sur les Routes.',
     beta: '/beta/index-fr.html',
     getStedy: 'Accède à Stedy en primeur',
-    other: 'Tu as déjà Stedy&nbsp;? <a id="open">Ouvre l’invitation dans Stedy</a>',
+    open: 'Ouvrir dans Stedy',
+    other: 'Tu n’as pas encore Stedy&nbsp;? <a id="get">Accède à Stedy en primeur</a>',
+    again: 'Une fois Stedy sur ton iPhone, touche encore le lien d’invitation.',
     note: 'Stedy est une app iPhone&nbsp;: ouvre ce lien sur ton iPhone pour voir l’invitation.',
     privacy: ['/privacy-fr.html', 'Politique de confidentialité'],
     terms: ['/terms-fr.html', 'Conditions d’utilisation']
@@ -104,7 +107,9 @@
     inviteLead: 'Someone invited you to be friends on Stedy, to follow each other’s training weeks and meet on the Roads.',
     beta: '/beta/',
     getStedy: 'Get early access',
-    other: 'Already have Stedy? <a id="open">Open the invite in Stedy</a>',
+    open: 'Open in Stedy',
+    other: 'Don’t have Stedy yet? <a id="get">Get early access</a>',
+    again: 'Once Stedy is on your iPhone, tap the invite link again.',
     note: 'Stedy is an iPhone app: open this link on your iPhone to see the invite.'
   };
   var $ = function (id) { return document.getElementById(id); };
@@ -127,13 +132,19 @@
   document.title = words.inviteTab;
   $('title').innerHTML = words.inviteTitle;
   $('lead').textContent = words.inviteLead;
-  $('main').textContent = words.getStedy;
-  $('main').href = words.beta;
-  $('other').innerHTML = words.other;
-  // The app's own address, which every build of Stedy opens; its invite screen still asks before anything is accepted.
-  $('open').href = 'steady://friends/invite/' + match[1];
-  $('other').hidden = false;
-  $('note').innerHTML = words.note;
+  if (/iPhone|iPod/.test(navigator.userAgent)) {
+    $('main').textContent = words.open;
+    // The app's own address, which every build of Stedy opens; its invite screen still asks before anything is accepted.
+    $('main').href = 'steady://friends/invite/' + match[1];
+    $('other').innerHTML = words.other;
+    $('get').href = words.beta;
+    $('other').hidden = false;
+    $('note').textContent = words.again;
+  } else {
+    $('main').textContent = words.getStedy;
+    $('main').href = words.beta;
+    $('note').innerHTML = words.note;
+  }
   $('note').hidden = false;
 })();
 </script>
